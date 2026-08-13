@@ -4,7 +4,7 @@ export const siteConfigFallback = {
   organizationName: "India Holiday Destinations",
   organizationLogo: "/icons/logo.png",
   organizationEmail: "indiaholidaydestinations.in@gmail.com",
-  organizationPhone: "+91 98765 43210",
+  organizationPhone: "+91 89887 69444",
   socialProfiles: {
     instagram: "https://instagram.com/indiaholidaydestinations",
     facebook: "https://facebook.com/indiaholidaydestinations",

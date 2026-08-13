@@ -8,10 +8,10 @@ export const siteConfig = {
   ogImage: "/images/og-default.jpg",
   locale: "en_IN",
   currency: "INR",
-  phone: "+91 98765 43210",
+  phone: "+91 89887 69444",
   email: "indiaholidaydestinations.in@gmail.com",
   enquiryEmail: "indiaholidaydestinations.in@gmail.com",
-  whatsapp: "919876543210",
+  whatsapp: "918988769444",
   address: {
     line1: "India Holiday Destinations",
     line2: "Adventure Hub, Himalayan Trails",
