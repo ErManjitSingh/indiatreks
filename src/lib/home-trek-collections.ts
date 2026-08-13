@@ -16,6 +16,33 @@ export type HomeTrekTab = {
   description: string;
 };
 
+/** Always shown first on the homepage Upcoming tab, in this order. */
+export const PINNED_UPCOMING_SLUGS: string[][] = [
+  ["triund-trek"],
+  ["kareri-lake-trek"],
+  ["snowline-trek", "snowline-laka-trek"],
+  ["kheerganga-trek"],
+  ["hampta-pass-trek", "hamta-pass-trek"],
+];
+
+function pickPinnedTreks(
+  items: TrekListingItem[],
+  groups: string[][],
+): TrekListingItem[] {
+  const bySlug = new Map(items.map((item) => [item.slug, item]));
+  const picked: TrekListingItem[] = [];
+  const used = new Set<string>();
+
+  for (const aliases of groups) {
+    const match = aliases.map((slug) => bySlug.get(slug)).find(Boolean);
+    if (!match || used.has(match.slug)) continue;
+    picked.push(match);
+    used.add(match.slug);
+  }
+
+  return picked;
+}
+
 export const HOME_TREK_TABS: HomeTrekTab[] = [
   {
     id: "upcoming",
@@ -165,11 +192,14 @@ export function pickHomeTreks(
       break;
     }
     case "upcoming":
-    default:
-      filtered = [...items].filter((item) => item.seatsLeft > 0 || item.badges.length);
-      if (filtered.length < 4) filtered = [...items];
-      filtered.sort((a, b) => scoreUpcoming(b) - scoreUpcoming(a));
+    default: {
+      const pinned = pickPinnedTreks(items, PINNED_UPCOMING_SLUGS);
+      const rest = [...items].filter((item) => item.seatsLeft > 0 || item.badges.length);
+      const pool = rest.length >= 4 ? rest : [...items];
+      pool.sort((a, b) => scoreUpcoming(b) - scoreUpcoming(a));
+      filtered = [...pinned, ...pool];
       break;
+    }
   }
 
   // Deduplicate by slug while preserving order
