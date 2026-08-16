@@ -51,7 +51,7 @@ export function Footer() {
       <Container className="section-spacing">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="space-y-5 lg:col-span-4">
-            <Link href="/" className="inline-flex" aria-label={siteConfig.name}>
+            <Link href={siteConfig.parentUrl} className="inline-flex" aria-label={siteConfig.name}>
               <Image
                 src="/icons/logo.png"
                 alt={siteConfig.name}

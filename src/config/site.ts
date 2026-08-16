@@ -5,6 +5,8 @@ export const siteConfig = {
   description:
     "India's premium trekking platform for Himalayan adventures, weekend getaways, winter expeditions, and curated camping experiences.",
   url: "https://treks.indiaholidaydestination.com",
+  /** Brand home — logo clicks go here */
+  parentUrl: "https://indiaholidaydestination.com/",
   ogImage: "/images/og-default.jpg",
   locale: "en_IN",
   currency: "INR",

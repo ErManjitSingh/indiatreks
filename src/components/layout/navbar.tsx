@@ -67,7 +67,7 @@ export function Navbar({ overlayHero = false, sticky = true }: NavbarProps) {
         </Button>
 
         <Link
-          href="/"
+          href={siteConfig.parentUrl}
           className="flex min-w-0 flex-1 items-center"
           aria-label={`${siteConfig.name} home`}
         >
@@ -117,7 +117,7 @@ export function Navbar({ overlayHero = false, sticky = true }: NavbarProps) {
       {/* Desktop header */}
       <Container className="hidden h-16 items-center justify-between gap-2 lg:h-[4.25rem] md:flex">
         <Link
-          href="/"
+          href={siteConfig.parentUrl}
           className="inline-flex min-w-0 items-center"
           aria-label={`${siteConfig.name} home`}
         >

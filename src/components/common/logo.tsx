@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/utils";
 import { useSiteContent } from "@/providers/site-content-provider";
 
@@ -12,7 +13,7 @@ interface LogoProps {
   href?: string;
 }
 
-export function Logo({ className, showTagline = false, href = "/" }: LogoProps) {
+export function Logo({ className, showTagline = false, href = siteConfig.parentUrl }: LogoProps) {
   const { site, logoSrc } = useSiteContent();
   const name = String(site.name ?? "India Holiday Destinations");
   return (
