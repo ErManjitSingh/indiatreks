@@ -68,20 +68,17 @@ export function Navbar({ overlayHero = false, sticky = true }: NavbarProps) {
 
         <Link
           href="/"
-          className="flex min-w-0 flex-1 items-center gap-2"
+          className="flex min-w-0 flex-1 items-center"
           aria-label={`${siteConfig.name} home`}
         >
-          <span className="relative flex h-9 w-9 shrink-0 overflow-hidden rounded-full">
-            <Image src="/icons/logo.png" alt="" width={36} height={36} className="object-cover" />
-          </span>
-          <span className="min-w-0 leading-tight">
-            <span className="block truncate text-[11px] font-extrabold tracking-[0.04em] text-[#0F5132] uppercase">
-              India Holiday
-            </span>
-            <span className="block truncate text-[11px] font-extrabold tracking-[0.04em] text-[#0F5132] uppercase">
-              Destinations
-            </span>
-          </span>
+          <Image
+            src="/icons/logo.png"
+            alt={siteConfig.name}
+            width={180}
+            height={61}
+            className="h-9 w-auto max-w-[170px] object-contain"
+            priority
+          />
         </Link>
 
         <div className="flex shrink-0 items-center">
@@ -121,30 +118,20 @@ export function Navbar({ overlayHero = false, sticky = true }: NavbarProps) {
       <Container className="hidden h-16 items-center justify-between gap-2 lg:h-[4.25rem] md:flex">
         <Link
           href="/"
-          className="inline-flex min-w-0 items-center gap-2.5"
+          className="inline-flex min-w-0 items-center"
           aria-label={`${siteConfig.name} home`}
         >
-          <span className="relative flex h-10 w-10 shrink-0 overflow-hidden rounded-lg">
-            <Image src="/icons/logo.png" alt="" width={40} height={40} className="object-cover" />
-          </span>
-          <span className="flex min-w-0 flex-col leading-none">
-            <span
-              className={cn(
-                "font-heading text-[13px] font-extrabold tracking-[0.03em] uppercase lg:text-[14px]",
-                dark ? "text-white" : "text-primary",
-              )}
-            >
-              India Holiday Destinations
-            </span>
-            <span
-              className={cn(
-                "mt-1 text-[9px] font-semibold tracking-[0.14em] uppercase",
-                dark ? "text-white/60" : "text-muted-foreground",
-              )}
-            >
-              Explore India&apos;s Most Incredible Treks
-            </span>
-          </span>
+          <Image
+            src="/icons/logo.png"
+            alt={siteConfig.name}
+            width={220}
+            height={74}
+            className={cn(
+              "h-10 w-auto max-w-[220px] object-contain lg:h-11",
+              dark && "md:brightness-0 md:invert",
+            )}
+            priority
+          />
         </Link>
 
         <div className="hidden min-w-0 flex-1 justify-center md:flex">

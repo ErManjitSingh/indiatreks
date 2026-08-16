@@ -1,6 +1,7 @@
 "use client";
 
 import { Mail, MapPin, Phone } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { useState, type ComponentType, type SVGProps } from "react";
 
@@ -50,7 +51,15 @@ export function Footer() {
       <Container className="section-spacing">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="space-y-5 lg:col-span-4">
-            <h2 className="font-heading text-2xl font-bold md:text-3xl">{siteConfig.name}</h2>
+            <Link href="/" className="inline-flex" aria-label={siteConfig.name}>
+              <Image
+                src="/icons/logo.png"
+                alt={siteConfig.name}
+                width={240}
+                height={81}
+                className="h-14 w-auto rounded-md bg-white object-contain p-1.5"
+              />
+            </Link>
             <p className="max-w-md text-sm leading-relaxed text-white/70">{siteConfig.description}</p>
             <div className="space-y-3 text-sm text-white/70">
               <p className="flex items-start gap-2">

@@ -114,14 +114,13 @@ export function AdminShell({ children }: { children: ReactNode }) {
       )}
     >
       <div className={cn("flex items-center gap-2.5 px-4 py-5", collapsed && "justify-center px-2")}>
-        <Image src="/icons/logo.png" alt="" width={36} height={36} className="h-9 w-9 rounded-full object-cover" />
-        {!collapsed ? (
-          <div className="min-w-0 flex-1">
-            <p className="truncate text-sm font-bold leading-tight text-[#111827]">
-              India Holiday Destinations
-            </p>
-          </div>
-        ) : null}
+        <Image
+          src="/icons/logo.png"
+          alt="India Holiday Destinations"
+          width={collapsed ? 40 : 180}
+          height={collapsed ? 40 : 61}
+          className={cn("object-contain", collapsed ? "h-9 w-9" : "h-9 w-auto max-w-[180px]")}
+        />
         <button
           type="button"
           className="hidden h-8 w-8 items-center justify-center rounded-lg text-[#9CA3AF] hover:bg-[#F3F4F6] md:inline-flex"
