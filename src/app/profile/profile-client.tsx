@@ -67,7 +67,7 @@ function ProfileContent() {
                   className="h-full w-full object-cover"
                 />
               ) : (
-                <Camera className="h-7 w-7 text-[#2D5A27]" />
+                <Camera className="h-7 w-7 text-[#084028]" />
               )}
             </div>
             <div>

@@ -72,7 +72,7 @@ export function BlogsHero({
                 const Icon = stat.icon;
                 return (
                   <div key={stat.label} className="rounded-xl bg-[#F4F8F2] px-3 py-3.5 sm:px-4">
-                    <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#E2F0DE] text-[#2D5A27]">
+                    <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#E2F0DE] text-[#084028]">
                       <Icon className="h-4 w-4" aria-hidden />
                     </span>
                     <p className="mt-2 font-heading text-xl font-bold text-[#122016] sm:text-2xl">

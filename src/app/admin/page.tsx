@@ -311,7 +311,7 @@ export default function AdminOverviewPage() {
       description: `${formatNumber(settingsCount)} settings`,
       href: "/admin/content",
       icon: FileText,
-      tone: "bg-[#FEF3C7] text-[#D97706]",
+      tone: "bg-[#FEF3C7] text-[#E07000]",
     },
   ];
 

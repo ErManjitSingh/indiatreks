@@ -9,7 +9,7 @@ import type { TrekDetail } from "@/types/trek-detail";
 export function TrekPackingList({ trek }: { trek: TrekDetail }) {
   return (
     <section data-trek-section="essentials" className="scroll-mt-28 border-t border-[#e8ece6] pt-8">
-      <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#2D5A27]">
+      <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#084028]">
         Things to Carry
       </p>
       <h2 className="mt-1 font-heading text-2xl font-bold text-[#1A1A1A]">Packing checklist</h2>
@@ -46,7 +46,7 @@ export function TrekPackingList({ trek }: { trek: TrekDetail }) {
         <ul className="mt-3 space-y-1.5 text-sm">
           {trek.fitness.tips.map((tip) => (
             <li key={tip} className="flex gap-2">
-              <span className="text-[#2D5A27]">•</span>
+              <span className="text-[#084028]">•</span>
               {tip}
             </li>
           ))}

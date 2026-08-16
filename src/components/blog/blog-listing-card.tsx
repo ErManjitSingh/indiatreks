@@ -38,7 +38,7 @@ export function BlogListingCard({ blog, className }: { blog: BlogCard; className
           className="object-cover transition duration-700 group-hover:scale-105"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-black/10" />
-        <span className="absolute left-3 top-3 rounded-md bg-[#2D5A27] px-2.5 py-1 text-[10px] font-bold tracking-[0.08em] text-white uppercase">
+        <span className="absolute left-3 top-3 rounded-md bg-[#084028] px-2.5 py-1 text-[10px] font-bold tracking-[0.08em] text-white uppercase">
           {blog.category || "Guide"}
         </span>
         <span className="absolute right-3 top-3 rounded-md bg-black/55 px-2.5 py-1 text-[11px] font-semibold text-white backdrop-blur-sm">
@@ -51,11 +51,11 @@ export function BlogListingCard({ blog, className }: { blog: BlogCard; className
           <span>{formatDate(blog.publishedAt)}</span>
           <span className="inline-flex items-center gap-1">
             By {author}
-            <BadgeCheck className="h-3.5 w-3.5 text-[#2D5A27]" aria-hidden />
+            <BadgeCheck className="h-3.5 w-3.5 text-[#084028]" aria-hidden />
           </span>
         </div>
 
-        <h3 className="mt-2 font-heading text-[1.05rem] font-bold leading-snug text-[#122016] transition group-hover:text-[#2D5A27]">
+        <h3 className="mt-2 font-heading text-[1.05rem] font-bold leading-snug text-[#122016] transition group-hover:text-[#084028]">
           <Link href={`/blogs/${blog.slug}`}>{blog.title}</Link>
         </h3>
 
@@ -70,7 +70,7 @@ export function BlogListingCard({ blog, className }: { blog: BlogCard; className
           </span>
           <Link
             href={`/blogs/${blog.slug}`}
-            className="inline-flex items-center gap-1 text-sm font-semibold text-[#2D5A27] transition hover:gap-1.5"
+            className="inline-flex items-center gap-1 text-sm font-semibold text-[#084028] transition hover:gap-1.5"
           >
             Read More
             <ArrowRight className="h-3.5 w-3.5" aria-hidden />

@@ -195,7 +195,7 @@ export function CheckoutClient() {
     <section className="bg-[#F7F8F6] py-10 md:py-14">
       <Container className="max-w-5xl">
         <div className="mb-8">
-          <p className="text-xs font-semibold uppercase tracking-wide text-[#2D5A27]">
+          <p className="text-xs font-semibold uppercase tracking-wide text-[#084028]">
             Secure checkout
           </p>
           <h1 className="font-heading mt-1 text-2xl font-bold text-[#1A1A1A] md:text-3xl">
@@ -256,11 +256,11 @@ export function CheckoutClient() {
                       className={cn(
                         "flex items-start gap-3 rounded-xl border px-3.5 py-3 text-left transition",
                         selected
-                          ? "border-[#2D5A27] bg-[#eef5ec] ring-1 ring-[#2D5A27]/30"
-                          : "border-[#e8ece6] bg-white hover:border-[#2D5A27]/40",
+                          ? "border-[#084028] bg-[#eef5ec] ring-1 ring-[#084028]/30"
+                          : "border-[#e8ece6] bg-white hover:border-[#084028]/40",
                       )}
                     >
-                      <Icon className="mt-0.5 h-4 w-4 shrink-0 text-[#2D5A27]" />
+                      <Icon className="mt-0.5 h-4 w-4 shrink-0 text-[#084028]" />
                       <span>
                         <span className="block text-sm font-semibold text-[#1A1A1A]">
                           {method.label}
@@ -275,15 +275,15 @@ export function CheckoutClient() {
 
             <div className="grid gap-2 sm:grid-cols-3">
               <div className="flex items-center gap-2 rounded-xl border border-[#e8ece6] bg-white px-3 py-2.5 text-xs font-medium text-[#333]">
-                <ShieldCheck className="h-4 w-4 text-[#2D5A27]" />
+                <ShieldCheck className="h-4 w-4 text-[#084028]" />
                 Secure Payment Badge
               </div>
               <div className="flex items-center gap-2 rounded-xl border border-[#e8ece6] bg-white px-3 py-2.5 text-xs font-medium text-[#333]">
-                <Lock className="h-4 w-4 text-[#2D5A27]" />
+                <Lock className="h-4 w-4 text-[#084028]" />
                 SSL Protected
               </div>
               <div className="flex items-center gap-2 rounded-xl border border-[#e8ece6] bg-white px-3 py-2.5 text-xs font-medium text-[#333]">
-                <RotateCcw className="h-4 w-4 text-[#2D5A27]" />
+                <RotateCcw className="h-4 w-4 text-[#084028]" />
                 Money Back Guarantee
               </div>
             </div>
@@ -295,7 +295,7 @@ export function CheckoutClient() {
             <div className="rounded-2xl border border-[#e8ece6] bg-white p-4">
               <div className="mb-3 flex items-center justify-between text-sm">
                 <span className="text-muted-foreground">Advance due now</span>
-                <span className="font-heading text-xl font-bold text-[#2D5A27]">
+                <span className="font-heading text-xl font-bold text-[#084028]">
                   {formatCurrency(pricing.advancePayment)}
                 </span>
               </div>

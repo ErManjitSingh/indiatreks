@@ -76,7 +76,7 @@ export function AboutPageContent() {
         <Container>
           <div className="grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-14">
             <div>
-              <p className="text-[11px] font-bold tracking-[0.2em] text-[#2D5A27] uppercase">
+              <p className="text-[11px] font-bold tracking-[0.2em] text-[#084028] uppercase">
                 Our Story
               </p>
               <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-[#1a1a1a] md:text-4xl">
@@ -154,7 +154,7 @@ export function AboutPageContent() {
       <section className="py-12 md:py-16">
         <Container>
           <div className="mx-auto max-w-2xl text-center">
-            <p className="text-[11px] font-bold tracking-[0.2em] text-[#2D5A27] uppercase">
+            <p className="text-[11px] font-bold tracking-[0.2em] text-[#084028] uppercase">
               What We Stand For
             </p>
             <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-[#1a1a1a]">
@@ -168,7 +168,7 @@ export function AboutPageContent() {
                 key={item.title}
                 className="rounded-2xl border border-[#e3e8de] bg-white p-5 shadow-sm"
               >
-                <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#eef4e8] text-[#2D5A27]">
+                <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#eef4e8] text-[#084028]">
                   <item.icon className="h-5 w-5" aria-hidden />
                 </span>
                 <h3 className="mt-4 font-heading text-base font-bold text-[#14201a]">
@@ -232,7 +232,7 @@ export function AboutPageContent() {
           <div className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-black/[0.04] md:p-10">
             <div className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-center">
               <div>
-                <div className="inline-flex items-center gap-2 rounded-full bg-[#eef4e8] px-3 py-1 text-[11px] font-bold tracking-wide text-[#2D5A27] uppercase">
+                <div className="inline-flex items-center gap-2 rounded-full bg-[#eef4e8] px-3 py-1 text-[11px] font-bold tracking-wide text-[#084028] uppercase">
                   <Briefcase className="h-3.5 w-3.5" aria-hidden />
                   Careers
                 </div>
@@ -248,7 +248,7 @@ export function AboutPageContent() {
                   Send your resume to{" "}
                   <a
                     href={`mailto:${site.email}?subject=Career%20Enquiry`}
-                    className="font-semibold text-[#2D5A27] hover:underline"
+                    className="font-semibold text-[#084028] hover:underline"
                   >
                     {site.email}
                   </a>

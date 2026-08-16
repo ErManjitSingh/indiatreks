@@ -6,43 +6,43 @@
 /* -------------------------------------------------------------------------- */
 
 :root {
-  /* Brand */
-  --color-primary: #0f5132;
+  /* Brand — matches India Holiday Destinations logo */
+  --color-primary: #084028;
   --color-primary-foreground: #ffffff;
-  --color-secondary: #14532d;
+  --color-secondary: #0f5a38;
   --color-secondary-foreground: #ffffff;
-  --color-accent: #f59e0b;
-  --color-accent-foreground: #111827;
-  --color-lime: #a3e635;
-  --color-lime-foreground: #14532d;
-  --color-forest: #0f5132;
-  --color-forest-dark: #0a3d25;
-  --color-forest-light: #167a4a;
+  --color-accent: #f88008;
+  --color-accent-foreground: #14201a;
+  --color-lime: #388030;
+  --color-lime-foreground: #ffffff;
+  --color-forest: #084028;
+  --color-forest-dark: #063321;
+  --color-forest-light: #0f5a38;
 
   /* Surfaces */
-  --color-background: #fafaf7;
-  --color-foreground: #111827;
-  --color-muted: #f3f4f6;
-  --color-muted-foreground: #6b7280;
+  --color-background: #f6faf7;
+  --color-foreground: #14201a;
+  --color-muted: #eef5f0;
+  --color-muted-foreground: #5c6b5f;
   --color-card: #ffffff;
-  --color-card-foreground: #111827;
+  --color-card-foreground: #14201a;
   --color-popover: #ffffff;
-  --color-popover-foreground: #111827;
-  --color-border: #e5e7eb;
-  --color-input: #e5e7eb;
-  --color-ring: #0f5132;
+  --color-popover-foreground: #14201a;
+  --color-border: #e2ebe4;
+  --color-input: #e2ebe4;
+  --color-ring: #084028;
 
   /* Semantic */
-  --color-success: #059669;
-  --color-warning: #d97706;
+  --color-success: #0f5a38;
+  --color-warning: #f88008;
   --color-destructive: #dc2626;
   --color-destructive-foreground: #ffffff;
   --color-info: #0284c8;
 
   /* Neutrals */
   --color-white: #ffffff;
-  --color-dark: #111827;
-  --color-light-gray: #f3f4f6;
+  --color-dark: #14201a;
+  --color-light-gray: #eef5f0;
   --color-gray-100: #f3f4f6;
   --color-gray-200: #e5e7eb;
   --color-gray-300: #d1d5db;
@@ -51,12 +51,12 @@
   --color-gray-600: #4b5563;
   --color-gray-700: #374151;
   --color-gray-800: #1f2937;
-  --color-gray-900: #111827;
+  --color-gray-900: #14201a;
 
   /* Gradients */
-  --gradient-forest: linear-gradient(135deg, #0f5132 0%, #14532d 50%, #167a4a 100%);
-  --gradient-hero: linear-gradient(180deg, rgba(17, 24, 39, 0.55) 0%, rgba(15, 81, 50, 0.35) 100%);
-  --gradient-accent: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  --gradient-forest: linear-gradient(135deg, #084028 0%, #0f5a38 50%, #388030 100%);
+  --gradient-hero: linear-gradient(180deg, rgba(20, 32, 26, 0.55) 0%, rgba(8, 64, 40, 0.35) 100%);
+  --gradient-accent: linear-gradient(135deg, #f88008 0%, #e07000 100%);
   --gradient-glass: linear-gradient(
     135deg,
     rgba(255, 255, 255, 0.72) 0%,
@@ -64,13 +64,13 @@
   );
 
   /* Elevation */
-  --shadow-xs: 0 1px 2px rgba(17, 24, 39, 0.04);
-  --shadow-sm: 0 2px 8px rgba(17, 24, 39, 0.06);
-  --shadow-md: 0 8px 24px rgba(17, 24, 39, 0.08);
-  --shadow-lg: 0 16px 40px rgba(17, 24, 39, 0.12);
-  --shadow-xl: 0 24px 64px rgba(17, 24, 39, 0.16);
-  --shadow-glow: 0 0 40px rgba(245, 158, 11, 0.25);
-  --shadow-forest: 0 12px 32px rgba(15, 81, 50, 0.2);
+  --shadow-xs: 0 1px 2px rgba(20, 32, 26, 0.04);
+  --shadow-sm: 0 2px 8px rgba(20, 32, 26, 0.06);
+  --shadow-md: 0 8px 24px rgba(20, 32, 26, 0.08);
+  --shadow-lg: 0 16px 40px rgba(20, 32, 26, 0.12);
+  --shadow-xl: 0 24px 64px rgba(20, 32, 26, 0.16);
+  --shadow-glow: 0 0 40px rgba(248, 128, 8, 0.25);
+  --shadow-forest: 0 12px 32px rgba(8, 64, 40, 0.22);
 
   /* Radii */
   --radius-sm: 0.5rem;
@@ -112,8 +112,8 @@
   --color-border: #1f2937;
   --color-input: #1f2937;
   --color-ring: #34d399;
-  --color-primary: #167a4a;
-  --color-secondary: #0f5132;
+  --color-primary: #0f5a38;
+  --color-secondary: #084028;
   --color-light-gray: #1f2937;
   --glass-bg: rgba(17, 24, 39, 0.72);
   --glass-border: rgba(255, 255, 255, 0.08);

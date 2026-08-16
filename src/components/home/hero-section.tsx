@@ -42,7 +42,7 @@ export function HeroSection() {
       <Container className="relative z-[3] flex min-h-[min(72vh,560px)] flex-col justify-end pt-16 pb-16 md:min-h-[min(78vh,700px)] md:justify-center md:pt-14 md:pb-36 lg:min-h-[min(84vh,780px)] lg:pb-44">
         <div className="grid items-center gap-5 lg:grid-cols-[minmax(0,1.25fr)_minmax(220px,0.48fr)] lg:gap-10">
           <div className="max-w-2xl">
-            <p className="inline-flex items-center gap-1.5 rounded-full bg-[#2D5A27] px-3.5 py-1.5 text-[10px] font-bold tracking-[0.16em] text-white uppercase shadow-[0_4px_14px_rgba(0,0,0,0.25)]">
+            <p className="inline-flex items-center gap-1.5 rounded-full bg-[#084028] px-3.5 py-1.5 text-[10px] font-bold tracking-[0.16em] text-white uppercase shadow-[0_4px_14px_rgba(0,0,0,0.25)]">
               <Mountain className="h-3.5 w-3.5 text-[#C5E063]" aria-hidden />
               Premium Himalayan Adventures
             </p>
@@ -62,7 +62,7 @@ export function HeroSection() {
             <div className="mt-5 flex flex-wrap items-center gap-3 md:mt-7 md:gap-4">
               <Link
                 href="/treks"
-                className="inline-flex items-center gap-1.5 rounded-xl border border-[#244820] bg-[#2D5A27] px-5 py-2.5 text-xs font-bold !text-white shadow-[0_8px_20px_rgba(45,90,39,0.35)] transition hover:bg-[#244820] md:px-6 md:py-3 md:text-sm"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-[#063321] bg-[#084028] px-5 py-2.5 text-xs font-bold !text-white shadow-[0_8px_20px_rgba(45,90,39,0.35)] transition hover:bg-[#063321] md:px-6 md:py-3 md:text-sm"
               >
                 Explore Treks
                 <ArrowRight className="h-3.5 w-3.5 md:h-4 md:w-4" aria-hidden />
@@ -133,7 +133,7 @@ function StatIcon({ id, compact }: { id: string; compact?: boolean }) {
     }
     return (
       <span
-        className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#2D5A27]/90 text-[#C5E063]"
+        className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#084028]/90 text-[#C5E063]"
         aria-hidden
       >
         <Star className="h-5 w-5 fill-current" />
@@ -146,7 +146,7 @@ function StatIcon({ id, compact }: { id: string; compact?: boolean }) {
     }
     return (
       <span
-        className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#2D5A27]/90 text-[#C5E063]"
+        className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#084028]/90 text-[#C5E063]"
         aria-hidden
       >
         <ShieldCheck className="h-5 w-5" strokeWidth={1.6} />
@@ -158,7 +158,7 @@ function StatIcon({ id, compact }: { id: string; compact?: boolean }) {
   }
   return (
     <span
-      className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#2D5A27]/90 text-[#C5E063]"
+      className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#084028]/90 text-[#C5E063]"
       aria-hidden
     >
       <Users className="h-5 w-5" strokeWidth={1.6} />

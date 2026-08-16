@@ -290,7 +290,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
                   onClick={() => setQuickOpen((v) => !v)}
                   className="inline-flex h-10 items-center gap-2 rounded-xl border border-[#E5E7EB] bg-white px-3 text-sm font-medium text-[#374151] hover:bg-[#F9FAFB]"
                 >
-                  <Zap className="h-4 w-4 text-[#F59E0B]" aria-hidden />
+                  <Zap className="h-4 w-4 text-[#F88008]" aria-hidden />
                   Quick Actions
                 </button>
                 {quickOpen ? (

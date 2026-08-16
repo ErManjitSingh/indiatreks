@@ -160,7 +160,7 @@ function MyAccountContent() {
             >
               <div className="flex items-center justify-between">
                 <p className="text-sm text-muted-foreground">{stat.label}</p>
-                <Icon className="h-4 w-4 text-[#2D5A27]" />
+                <Icon className="h-4 w-4 text-[#084028]" />
               </div>
               <p className="font-heading mt-2 text-3xl font-bold text-[#1A1A1A]">
                 {stat.value}

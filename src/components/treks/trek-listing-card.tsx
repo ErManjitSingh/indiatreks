@@ -49,7 +49,7 @@ const badgeCopy = {
 
 const difficultyStyles: Record<string, string> = {
   easy: "bg-[#22C55E] text-white",
-  moderate: "bg-[#F59E0B] text-white",
+  moderate: "bg-[#F88008] text-white",
   difficult: "bg-[#EF4444] text-white",
   challenging: "bg-[#B91C1C] text-white",
 };
@@ -127,8 +127,8 @@ function TrekListingCardComponent({ trek, view = "grid" }: TrekListingCardProps)
         if (adding) setTrekCompareOpen(true);
       }}
       className={cn(
-        "inline-flex h-8 w-8 items-center justify-center rounded-full bg-white/95 text-muted-foreground shadow-sm transition hover:text-[#2D5A27]",
-        comparing && "bg-[#E8F5E9] text-[#2D5A27]",
+        "inline-flex h-8 w-8 items-center justify-center rounded-full bg-white/95 text-muted-foreground shadow-sm transition hover:text-[#084028]",
+        comparing && "bg-[#E8F5E9] text-[#084028]",
       )}
     >
       <Scale className="h-4 w-4" />
@@ -152,7 +152,7 @@ function TrekListingCardComponent({ trek, view = "grid" }: TrekListingCardProps)
     <span
       className={cn(
         "absolute top-3 right-12 rounded-md px-2 py-0.5 text-[10px] font-bold tracking-wide capitalize shadow-sm",
-        difficultyStyles[trek.difficulty] || "bg-[#2D5A27] text-white",
+        difficultyStyles[trek.difficulty] || "bg-[#084028] text-white",
       )}
     >
       {trek.difficulty}
@@ -232,7 +232,7 @@ function TrekListingCardComponent({ trek, view = "grid" }: TrekListingCardProps)
                   {formatCurrency(trek.originalPriceInr)}
                 </p>
               ) : null}
-              <p className="font-heading text-lg font-bold text-[#2D5A27]">
+              <p className="font-heading text-lg font-bold text-[#084028]">
                 {formatCurrency(trek.basePriceInr)}
               </p>
               {discount ? (
@@ -243,7 +243,7 @@ function TrekListingCardComponent({ trek, view = "grid" }: TrekListingCardProps)
           <Button
             asChild
             size="sm"
-            className="h-9 shrink-0 rounded-lg bg-[#2D5A27] px-3.5 text-[12px] font-bold hover:bg-[#244820]"
+            className="h-9 shrink-0 rounded-lg bg-[#084028] px-3.5 text-[12px] font-bold hover:bg-[#063321]"
           >
             <Link href={`/treks/${trek.slug}`} onClick={() => addRecent(trek.id)}>
               View Details
@@ -358,7 +358,7 @@ function TrekListingCardComponent({ trek, view = "grid" }: TrekListingCardProps)
                     </p>
                   ) : null}
                   {discount ? (
-                    <span className="rounded bg-[#E8F5E9] px-1.5 py-0.5 text-[11px] font-bold text-[#2D5A27]">
+                    <span className="rounded bg-[#E8F5E9] px-1.5 py-0.5 text-[11px] font-bold text-[#084028]">
                       {discount}% OFF
                     </span>
                   ) : null}
@@ -420,7 +420,7 @@ function TrekListingCardComponent({ trek, view = "grid" }: TrekListingCardProps)
           <span
             className={cn(
               "absolute top-3 right-12 rounded-md px-2 py-0.5 text-[10px] font-bold tracking-wide capitalize shadow-sm",
-              difficultyStyles[trek.difficulty] || "bg-[#2D5A27] text-white",
+              difficultyStyles[trek.difficulty] || "bg-[#084028] text-white",
             )}
           >
             {trek.difficulty}
@@ -433,7 +433,7 @@ function TrekListingCardComponent({ trek, view = "grid" }: TrekListingCardProps)
             <h3 className="font-heading text-lg font-bold tracking-tight text-[#111827]">
               <Link
                 href={`/treks/${trek.slug}`}
-                className="hover:text-[#2D5A27]"
+                className="hover:text-[#084028]"
                 onClick={() => addRecent(trek.id)}
               >
                 {trek.title}
@@ -462,7 +462,7 @@ function TrekListingCardComponent({ trek, view = "grid" }: TrekListingCardProps)
                   key={item.id}
                   className="inline-flex items-center gap-1 text-[11px] font-medium text-[#4B5563]"
                 >
-                  <Icon className="h-3.5 w-3.5 text-[#2D5A27]" aria-hidden />
+                  <Icon className="h-3.5 w-3.5 text-[#084028]" aria-hidden />
                   {item.label}
                 </span>
               );
@@ -481,7 +481,7 @@ function TrekListingCardComponent({ trek, view = "grid" }: TrekListingCardProps)
                   {formatCurrency(trek.basePriceInr)}
                 </p>
                 {discount ? (
-                  <span className="rounded bg-[#E8F5E9] px-1.5 py-0.5 text-[11px] font-bold text-[#2D5A27]">
+                  <span className="rounded bg-[#E8F5E9] px-1.5 py-0.5 text-[11px] font-bold text-[#084028]">
                     {discount}% OFF
                   </span>
                 ) : null}
@@ -493,7 +493,7 @@ function TrekListingCardComponent({ trek, view = "grid" }: TrekListingCardProps)
             <Button
               asChild
               size="sm"
-              className="rounded-xl bg-[#2D5A27] px-4 hover:bg-[#244a20]"
+              className="rounded-xl bg-[#084028] px-4 hover:bg-[#244a20]"
             >
               <Link href={`/treks/${trek.slug}`} onClick={() => addRecent(trek.id)}>
                 View Details

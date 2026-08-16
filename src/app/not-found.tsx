@@ -14,7 +14,7 @@ export const metadata: Metadata = createMetadata({
 export default function NotFound() {
   return (
     <main className="mx-auto flex min-h-[60vh] max-w-xl flex-col items-center justify-center px-4 py-20 text-center">
-      <p className="text-sm font-semibold tracking-wide text-[#2D5A27] uppercase">404</p>
+      <p className="text-sm font-semibold tracking-wide text-[#084028] uppercase">404</p>
       <h1 className="mt-3 font-heading text-3xl font-extrabold tracking-tight text-[#122016] md:text-4xl">
         Page not found
       </h1>
@@ -24,7 +24,7 @@ export default function NotFound() {
       <nav aria-label="Helpful links" className="mt-8 flex flex-wrap items-center justify-center gap-3">
         <Link
           href="/"
-          className="inline-flex h-11 items-center rounded-xl bg-[#2D5A27] px-5 text-sm font-bold text-white"
+          className="inline-flex h-11 items-center rounded-xl bg-[#084028] px-5 text-sm font-bold text-white"
         >
           Home
         </Link>

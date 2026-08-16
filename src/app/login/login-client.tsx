@@ -113,7 +113,7 @@ export default function LoginPageClient() {
                     className={cn(
                       "flex-1 rounded-lg px-3 py-2 text-sm font-medium transition",
                       tab === id
-                        ? "bg-white text-[#2D5A27] shadow-sm"
+                        ? "bg-white text-[#084028] shadow-sm"
                         : "text-muted-foreground hover:text-[#1A1A1A]",
                     )}
                   >
@@ -141,7 +141,7 @@ export default function LoginPageClient() {
                       <span className="font-medium text-[#333]">Password</span>
                       <button
                         type="button"
-                        className="text-xs font-semibold text-[#2D5A27] hover:underline"
+                        className="text-xs font-semibold text-[#084028] hover:underline"
                         onClick={() =>
                           alert("Password reset will be available once auth is connected.")
                         }
@@ -223,7 +223,7 @@ export default function LoginPageClient() {
 
               <p className="mt-4 text-center text-sm text-muted-foreground">
                 New here?{" "}
-                <Link href="/treks" className="font-semibold text-[#2D5A27] hover:underline">
+                <Link href="/treks" className="font-semibold text-[#084028] hover:underline">
                   Explore treks
                 </Link>
               </p>

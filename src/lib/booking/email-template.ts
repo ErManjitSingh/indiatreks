@@ -36,7 +36,7 @@ export function buildBookingConfirmationEmailHtml(booking: BookingEmailData): st
       <td align="center">
         <table width="100%" style="max-width:560px;background:#ffffff;border-radius:16px;overflow:hidden;border:1px solid #e4ebe0;">
           <tr>
-            <td style="background:#2D5A27;padding:28px 24px;color:#ffffff;">
+            <td style="background:#084028;padding:28px 24px;color:#ffffff;">
               <div style="font-size:13px;letter-spacing:0.08em;text-transform:uppercase;opacity:0.85;">${siteConfig.name}</div>
               <div style="font-size:24px;font-weight:700;margin-top:8px;">Booking Confirmed</div>
               <div style="margin-top:8px;font-size:14px;opacity:0.9;">ID: ${booking.bookingId}</div>

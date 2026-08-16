@@ -27,8 +27,8 @@ export const TREK_SECTION_TABS: Array<{
     id: "overview",
     label: "Overview",
     icon: Info,
-    activeClass: "bg-[#2D5A27] text-white shadow-md shadow-[#2D5A27]/25",
-    idleClass: "bg-[#E8F5E9] text-[#2D5A27] hover:bg-[#d7edd9]",
+    activeClass: "bg-[#084028] text-white shadow-md shadow-[#084028]/25",
+    idleClass: "bg-[#E8F5E9] text-[#084028] hover:bg-[#d7edd9]",
   },
   {
     id: "itinerary",

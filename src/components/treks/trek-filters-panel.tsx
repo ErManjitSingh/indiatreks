@@ -80,7 +80,7 @@ export function TrekFiltersPanel({
         <button
           type="button"
           onClick={onReset}
-          className="text-sm font-semibold text-[#2D5A27] transition hover:underline"
+          className="text-sm font-semibold text-[#084028] transition hover:underline"
         >
           Reset
         </button>
@@ -298,7 +298,7 @@ function CheckboxGroup({
                 type="checkbox"
                 checked={checked}
                 onChange={() => onToggle(option.value)}
-                className="h-4 w-4 rounded border-input text-primary accent-[#2D5A27] focus-visible:ring-2 focus-visible:ring-ring"
+                className="h-4 w-4 rounded border-input text-primary accent-[#084028] focus-visible:ring-2 focus-visible:ring-ring"
               />
               <span>{option.label}</span>
             </label>
@@ -348,7 +348,7 @@ function RangeFields({
         value={max}
         aria-label={labelMax}
         onChange={(event) => onMax(Math.max(Number(event.target.value), min))}
-        className="w-full accent-[#2D5A27]"
+        className="w-full accent-[#084028]"
       />
       <input
         type="range"
@@ -358,7 +358,7 @@ function RangeFields({
         value={min}
         aria-label={labelMin}
         onChange={(event) => onMin(Math.min(Number(event.target.value), max))}
-        className="w-full accent-[#2D5A27]"
+        className="w-full accent-[#084028]"
       />
     </div>
   );

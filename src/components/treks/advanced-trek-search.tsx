@@ -172,7 +172,7 @@ export function AdvancedTrekSearch({
 
           <button
             type="submit"
-            className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#2D5A27] py-3.5 text-[14px] font-bold !text-white"
+            className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#084028] py-3.5 text-[14px] font-bold !text-white"
           >
             Search Treks
             <ArrowRight className="h-4 w-4" aria-hidden />
@@ -184,7 +184,7 @@ export function AdvancedTrekSearch({
             const Icon = item.icon;
             return (
               <li key={item.label} className="flex w-[18%] flex-col items-center text-center">
-                <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#EEF2EC] text-[#2D5A27] shadow-sm ring-1 ring-[#e0e8de]">
+                <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#EEF2EC] text-[#084028] shadow-sm ring-1 ring-[#e0e8de]">
                   <Icon className="h-4 w-4" aria-hidden />
                 </span>
                 <p className="mt-1.5 text-[9px] leading-tight font-medium text-[#4B5563]">
@@ -209,7 +209,7 @@ export function AdvancedTrekSearch({
           <div className="grid gap-0 lg:grid-cols-[1.15fr_1fr_1fr_1fr_1fr_1fr_auto]">
             <label className="relative flex min-w-0 flex-col gap-0.5 border-b border-[#e8ece6] px-3.5 py-3 lg:border-b-0">
               <span className="inline-flex items-center gap-1.5 text-[9px] font-semibold tracking-[0.14em] text-[#6b7668] uppercase sm:text-[10px]">
-                <Search className="h-3.5 w-3.5 text-[#6b8f3c]" aria-hidden />
+                <Search className="h-3.5 w-3.5 text-[#388030]" aria-hidden />
                 Search Trek
               </span>
               <input
@@ -270,7 +270,7 @@ export function AdvancedTrekSearch({
             <div className="flex items-stretch p-2.5 sm:col-span-2 lg:col-span-1 lg:p-3">
               <button
                 type="submit"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#2D5A27] px-4 py-3 text-xs font-extrabold !text-white transition hover:bg-[#244820] sm:text-sm lg:min-w-[9.5rem]"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#084028] px-4 py-3 text-xs font-extrabold !text-white transition hover:bg-[#063321] sm:text-sm lg:min-w-[9.5rem]"
               >
                 Search Treks
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden />
@@ -286,7 +286,7 @@ export function AdvancedTrekSearch({
                   key={item.label}
                   className="inline-flex items-center gap-1.5 text-[10px] font-semibold text-[#3d4a3a] sm:text-[11px]"
                 >
-                  <Icon className="h-3.5 w-3.5 text-[#6b8f3c]" aria-hidden />
+                  <Icon className="h-3.5 w-3.5 text-[#388030]" aria-hidden />
                   {item.label}
                 </span>
               );
@@ -315,7 +315,7 @@ function MobileField({
   return (
     <label className="flex min-h-[4.5rem] flex-col rounded-xl bg-[#F6F7F5] px-2 py-2">
       <span className="inline-flex items-center gap-1 text-[9px] font-semibold text-[#6B7668]">
-        <Icon className="h-3 w-3 text-[#2D5A27]" aria-hidden />
+        <Icon className="h-3 w-3 text-[#084028]" aria-hidden />
         {label}
       </span>
       <input
@@ -348,7 +348,7 @@ function MobileSelect({
   return (
     <label className="relative flex min-h-[4.5rem] flex-col rounded-xl bg-[#F6F7F5] px-2 py-2">
       <span className="inline-flex items-center gap-1 text-[9px] font-semibold text-[#6B7668]">
-        <Icon className="h-3 w-3 text-[#2D5A27]" aria-hidden />
+        <Icon className="h-3 w-3 text-[#084028]" aria-hidden />
         {label}
       </span>
       <select
@@ -398,7 +398,7 @@ function DesktopSelect({
       )}
     >
       <span className="inline-flex items-center gap-1.5 text-[9px] font-semibold tracking-[0.14em] text-[#6b7668] uppercase sm:text-[10px]">
-        <Icon className="h-3.5 w-3.5 text-[#6b8f3c]" aria-hidden />
+        <Icon className="h-3.5 w-3.5 text-[#388030]" aria-hidden />
         {label}
       </span>
       <span className="relative">

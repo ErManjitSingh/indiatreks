@@ -128,7 +128,7 @@ export function TrekMediaGallery({ trek }: { trek: TrekDetail }) {
               className="object-cover"
             />
             <span className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-dark/45 text-white">
-              <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-white/95 text-[#2D5A27] shadow-lg">
+              <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-white/95 text-[#084028] shadow-lg">
                 <Play className="h-5 w-5 fill-current" aria-hidden />
               </span>
               <span className="text-xs font-bold tracking-wide">Watch Trek Video</span>

@@ -58,7 +58,7 @@ function BookingHubContent() {
     <section className="bg-[#F7F8F6] py-10 md:py-14">
       <Container>
         <div className="mb-8 max-w-2xl">
-          <p className="text-xs font-semibold uppercase tracking-wide text-[#2D5A27]">
+          <p className="text-xs font-semibold uppercase tracking-wide text-[#084028]">
             Start booking
           </p>
           <h1 className="font-heading mt-1 text-2xl font-bold text-[#1A1A1A] md:text-3xl">
@@ -97,7 +97,7 @@ function BookingHubContent() {
                   <MapPin className="h-3 w-3" />
                   {trek.destinationName}
                 </p>
-                <p className="mt-2 text-sm font-semibold text-[#2D5A27]">
+                <p className="mt-2 text-sm font-semibold text-[#084028]">
                   From {formatCurrency(trek.basePriceInr)}
                 </p>
                 <BookNowButton trekSlug={trek.slug} size="sm" className="mt-3 w-full">

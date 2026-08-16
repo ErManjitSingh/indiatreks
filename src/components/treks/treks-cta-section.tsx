@@ -50,7 +50,7 @@ export function TreksCtaSection() {
                 href={whatsapp}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#2D5A27] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-[#244820]"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#084028] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-[#063321]"
               >
                 <MessageCircle className="h-4 w-4" aria-hidden />
                 WhatsApp Now

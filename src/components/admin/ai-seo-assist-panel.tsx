@@ -46,7 +46,7 @@ export function AiSeoAssistPanel({ entityType, payload, onApplyMeta, onApplyFaqs
   return (
     <div className="space-y-4 rounded-2xl border border-dashed border-[#86efac] bg-[#f0fdf4] p-4">
       <div>
-        <h3 className="font-heading text-base font-bold text-[#14532d]">AI SEO Assistant</h3>
+        <h3 className="font-heading text-base font-bold text-[#0a3d28]">AI SEO Assistant</h3>
         <p className="mt-1 text-xs text-[#166534]">
           Suggestions only — review and edit before saving. Nothing is published automatically.
         </p>

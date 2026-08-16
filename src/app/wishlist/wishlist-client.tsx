@@ -85,7 +85,7 @@ function WishlistContent() {
                 <div>
                   <Link
                     href={`/treks/${trek.slug}`}
-                    className="font-heading text-lg font-bold text-[#1A1A1A] hover:text-[#2D5A27]"
+                    className="font-heading text-lg font-bold text-[#1A1A1A] hover:text-[#084028]"
                   >
                     {trek.title}
                   </Link>
@@ -94,7 +94,7 @@ function WishlistContent() {
                     {trek.destinationName || trek.region}
                   </p>
                 </div>
-                <p className="text-sm font-semibold text-[#2D5A27]">
+                <p className="text-sm font-semibold text-[#084028]">
                   {formatCurrency(trek.basePriceInr)}
                 </p>
                 <div className="flex gap-2">

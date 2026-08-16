@@ -100,7 +100,7 @@ export function Navbar({ overlayHero = false, sticky = true }: NavbarProps) {
             >
               <Heart className="h-[1.15rem] w-[1.15rem]" />
               {showWishlistBadge ? (
-                <span className="absolute top-1 right-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#2D5A27] px-1 text-[10px] font-bold text-white">
+                <span className="absolute top-1 right-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#084028] px-1 text-[10px] font-bold text-white">
                   {wishlistCount}
                 </span>
               ) : null}
@@ -183,7 +183,7 @@ export function Navbar({ overlayHero = false, sticky = true }: NavbarProps) {
             href="/booking"
             className={cn(
               "inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-bold !text-white transition hover:brightness-110 lg:px-4 lg:text-[13px]",
-              "border border-[#244820] bg-[#2D5A27]",
+              "border border-[#063321] bg-[#084028]",
             )}
           >
             Book Your Trek

@@ -85,14 +85,14 @@ export function BlogContent({ content }: { content: string }) {
         ),
         blockquote: ({ children, ...props }) => (
           <blockquote
-            className="mt-5 rounded-2xl border border-[#C9DEC6] border-l-4 border-l-[#2D5A27] bg-[#EAF4E8] px-4 py-3 text-sm text-[#1F4A1F]"
+            className="mt-5 rounded-2xl border border-[#C9DEC6] border-l-4 border-l-[#084028] bg-[#EAF4E8] px-4 py-3 text-sm text-[#1F4A1F]"
             {...props}
           >
             {children}
           </blockquote>
         ),
         a: ({ children, href, ...props }) => (
-          <a href={href} className="font-semibold text-[#2D5A27] underline-offset-2 hover:underline" {...props}>
+          <a href={href} className="font-semibold text-[#084028] underline-offset-2 hover:underline" {...props}>
             {children}
           </a>
         ),

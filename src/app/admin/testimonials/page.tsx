@@ -90,7 +90,7 @@ export default function AdminTestimonialsPage() {
                   <div className="flex flex-wrap gap-2">
                     <Link
                       href={`/admin/testimonials/${row._id}/edit`}
-                      className="text-sm font-semibold text-[#2D5A27] hover:underline"
+                      className="text-sm font-semibold text-[#084028] hover:underline"
                     >
                       Edit
                     </Link>

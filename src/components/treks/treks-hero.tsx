@@ -73,7 +73,7 @@ export function TreksHero({ totalTreks, resultCount, banner }: TreksHeroProps) {
         <div className="mt-5 flex items-center gap-2.5">
           <a
             href="#trek-results"
-            className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#2D5A27] px-4 py-3 text-[13px] font-bold !text-white shadow-md"
+            className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#084028] px-4 py-3 text-[13px] font-bold !text-white shadow-md"
           >
             Browse Treks
             <ArrowRight className="h-4 w-4" aria-hidden />
@@ -115,7 +115,7 @@ export function TreksHero({ totalTreks, resultCount, banner }: TreksHeroProps) {
             <div className="mt-7 flex flex-wrap items-center gap-3">
               <a
                 href="#trek-results"
-                className="inline-flex items-center gap-1.5 rounded-xl bg-[#2D5A27] px-5 py-3 text-sm font-bold !text-white shadow-[0_10px_24px_rgba(45,90,39,0.35)] transition hover:bg-[#244820]"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-[#084028] px-5 py-3 text-sm font-bold !text-white shadow-[0_10px_24px_rgba(45,90,39,0.35)] transition hover:bg-[#063321]"
               >
                 Browse Treks
                 <ArrowRight className="h-4 w-4" aria-hidden />

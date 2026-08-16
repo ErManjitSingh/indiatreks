@@ -59,7 +59,7 @@ export function ExitIntentPopup() {
     <Modal open={open} onOpenChange={setOpen}>
       <ModalContent className="w-[min(92vw,24rem)] border-[#e8ece6] bg-[#F7F8F6]">
         <ModalHeader>
-          <ModalTitle className="text-[#2D5A27]">Get Flat 10% OFF</ModalTitle>
+          <ModalTitle className="text-[#084028]">Get Flat 10% OFF</ModalTitle>
           <ModalDescription>
             Enter your mobile number and lock in coupon{" "}
             <span className="font-semibold text-[#1A1A1A]">EXIT10</span> before you go.

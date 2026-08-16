@@ -16,7 +16,7 @@ export function TrekMapSection({ trek }: { trek: TrekDetail }) {
           description={trek.map.overview}
         />
         <div className="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
-          <div className="relative flex min-h-72 items-center justify-center overflow-hidden rounded-3xl border border-border bg-[linear-gradient(145deg,#0f5132_0%,#14532d_40%,#111827_100%)] p-8 text-white shadow-lg">
+          <div className="relative flex min-h-72 items-center justify-center overflow-hidden rounded-3xl border border-border bg-[linear-gradient(145deg,#084028_0%,#0a3d28_40%,#111827_100%)] p-8 text-white shadow-lg">
             <div className="pointer-events-none absolute inset-0 opacity-30" aria-hidden>
               <div className="absolute left-10 top-10 h-40 w-40 rounded-full bg-accent/30 blur-3xl" />
               <div className="absolute bottom-0 right-10 h-48 w-48 rounded-full bg-white/10 blur-3xl" />

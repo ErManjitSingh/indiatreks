@@ -192,7 +192,7 @@ export function BookingFlow({
       <div className="shrink-0 border-b border-[#e8ece6] pb-4">
         <div className="flex items-start justify-between gap-3">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wide text-[#2D5A27]">
+            <p className="text-xs font-semibold uppercase tracking-wide text-[#084028]">
               Book your trek
             </p>
             <h2 className="font-heading mt-1 text-xl font-bold text-[#1A1A1A]">{trekTitle}</h2>
@@ -217,7 +217,7 @@ export function BookingFlow({
               key={label}
               className={cn(
                 "flex-1 rounded-full px-1 py-1.5 text-center text-[10px] font-semibold uppercase tracking-wide",
-                index <= step ? "bg-[#2D5A27] text-white" : "bg-muted text-muted-foreground",
+                index <= step ? "bg-[#084028] text-white" : "bg-muted text-muted-foreground",
               )}
             >
               <span className="hidden sm:inline">{label}</span>
@@ -250,8 +250,8 @@ export function BookingFlow({
                       className={cn(
                         "rounded-xl border px-3 py-3 text-left transition",
                         selected
-                          ? "border-[#2D5A27] bg-[#eef5ec]"
-                          : "border-[#e8ece6] hover:border-[#2D5A27]/40",
+                          ? "border-[#084028] bg-[#eef5ec]"
+                          : "border-[#e8ece6] hover:border-[#084028]/40",
                         sold && "cursor-not-allowed opacity-50",
                       )}
                     >
@@ -276,13 +276,13 @@ export function BookingFlow({
                     className={cn(
                       "flex w-full items-center justify-between rounded-xl border px-3 py-3 text-left text-sm",
                       active.batchLabel === batch.label
-                        ? "border-[#2D5A27] bg-[#eef5ec] font-semibold"
+                        ? "border-[#084028] bg-[#eef5ec] font-semibold"
                         : "border-[#e8ece6]",
                     )}
                   >
                     {batch.label}
                     {active.batchLabel === batch.label ? (
-                      <Check className="h-4 w-4 text-[#2D5A27]" />
+                      <Check className="h-4 w-4 text-[#084028]" />
                     ) : null}
                   </button>
                 ))}
@@ -327,7 +327,7 @@ export function BookingFlow({
                 type="checkbox"
                 checked={active.privateGroup}
                 onChange={(e) => patchDraft({ privateGroup: e.target.checked })}
-                className="h-5 w-5 accent-[#2D5A27]"
+                className="h-5 w-5 accent-[#084028]"
               />
             </label>
           </div>
@@ -393,7 +393,7 @@ export function BookingFlow({
                   onClick={() => toggleAddon(addon.id)}
                   className={cn(
                     "flex w-full items-start justify-between gap-3 rounded-xl border px-3 py-3 text-left transition",
-                    selected ? "border-[#2D5A27] bg-[#eef5ec]" : "border-[#e8ece6]",
+                    selected ? "border-[#084028] bg-[#eef5ec]" : "border-[#e8ece6]",
                   )}
                 >
                   <div>
@@ -402,7 +402,7 @@ export function BookingFlow({
                       {addon.description}
                     </div>
                   </div>
-                  <div className="shrink-0 text-sm font-semibold text-[#2D5A27]">
+                  <div className="shrink-0 text-sm font-semibold text-[#084028]">
                     {formatCurrency(addon.priceInr)}
                   </div>
                 </button>
@@ -416,11 +416,11 @@ export function BookingFlow({
             <div
               className={cn(
                 "rounded-2xl border border-[#e8ece6] p-3 transition",
-                couponPulse && "animate-pulse border-[#2D5A27] bg-[#eef5ec]",
+                couponPulse && "animate-pulse border-[#084028] bg-[#eef5ec]",
               )}
             >
               <div className="mb-2 flex items-center gap-2 text-sm font-semibold">
-                <Tag className="h-4 w-4 text-[#2D5A27]" />
+                <Tag className="h-4 w-4 text-[#084028]" />
                 Apply coupon
               </div>
               <div className="flex gap-2">
@@ -491,7 +491,7 @@ export function BookingFlow({
                 type="checkbox"
                 checked={active.termsAccepted}
                 onChange={(e) => patchDraft({ termsAccepted: e.target.checked })}
-                className="mt-0.5 h-4 w-4 accent-[#2D5A27]"
+                className="mt-0.5 h-4 w-4 accent-[#084028]"
               />
               <span>
                 I agree to the Terms & Conditions and Cancellation Policy of{" "}
@@ -507,7 +507,7 @@ export function BookingFlow({
           <span className="text-muted-foreground">
             {step === 4 ? "Advance due" : "Estimated total"}
           </span>
-          <span className="font-heading text-lg font-bold text-[#2D5A27]">
+          <span className="font-heading text-lg font-bold text-[#084028]">
             {formatCurrency(step === 4 ? pricing.advancePayment : pricing.grandTotal)}
           </span>
         </div>

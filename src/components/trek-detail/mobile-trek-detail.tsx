@@ -196,7 +196,7 @@ export function MobileTrekDetail({ trek }: { trek: TrekDetail }) {
             </IconAction>
           </div>
 
-          <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full bg-[#2D5A27] px-2.5 py-1 text-[10px] font-bold tracking-wide text-white">
+          <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full bg-[#084028] px-2.5 py-1 text-[10px] font-bold tracking-wide text-white">
             <Flame className="h-3 w-3 text-[#A3E635]" aria-hidden />
             TRENDING TREK
           </span>
@@ -249,12 +249,12 @@ export function MobileTrekDetail({ trek }: { trek: TrekDetail }) {
 
         <div className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-sm text-[#555]">
           <span className="inline-flex items-center gap-1">
-            <MapPin className="h-3.5 w-3.5 text-[#2D5A27]" aria-hidden />
+            <MapPin className="h-3.5 w-3.5 text-[#084028]" aria-hidden />
             {trek.location}
           </span>
           <span className="text-[#ccc]">|</span>
           <span className="inline-flex items-center gap-1">
-            <Mountain className="h-3.5 w-3.5 text-[#2D5A27]" aria-hidden />
+            <Mountain className="h-3.5 w-3.5 text-[#084028]" aria-hidden />
             {formatAltitude(trek.maxAltitude)}
           </span>
         </div>
@@ -311,7 +311,7 @@ export function MobileTrekDetail({ trek }: { trek: TrekDetail }) {
               </span>
             ) : null}
             {discount ? (
-              <span className="rounded-md bg-[#E8F5E9] px-2 py-0.5 text-xs font-bold text-[#2D5A27]">
+              <span className="rounded-md bg-[#E8F5E9] px-2 py-0.5 text-xs font-bold text-[#084028]">
                 {discount}% OFF
               </span>
             ) : null}
@@ -324,7 +324,7 @@ export function MobileTrekDetail({ trek }: { trek: TrekDetail }) {
           {next ? (
             <div className="mt-3 flex items-center justify-between gap-2 rounded-xl border border-[#e8ece6] bg-[#F7F8F6] px-3 py-3 text-sm">
               <span className="inline-flex min-w-0 items-center gap-2 text-muted-foreground">
-                <CalendarDays className="h-4 w-4 shrink-0 text-[#2D5A27]" aria-hidden />
+                <CalendarDays className="h-4 w-4 shrink-0 text-[#084028]" aria-hidden />
                 <span>
                   Next Departure:{" "}
                   <span className="font-semibold text-foreground">
@@ -346,7 +346,7 @@ export function MobileTrekDetail({ trek }: { trek: TrekDetail }) {
               asChild
               variant="outline"
               size="lg"
-              className="w-full rounded-xl border-[#2D5A27]/35 bg-white text-[#2D5A27] hover:bg-[#E8F5E9]"
+              className="w-full rounded-xl border-[#084028]/35 bg-white text-[#084028] hover:bg-[#E8F5E9]"
             >
               <a href={whatsapp} target="_blank" rel="noreferrer">
                 <MessageCircle className="h-4 w-4" aria-hidden />
@@ -355,7 +355,7 @@ export function MobileTrekDetail({ trek }: { trek: TrekDetail }) {
             </Button>
           </div>
 
-          <p className="mt-3 inline-flex items-center gap-1.5 text-xs font-medium text-[#2D5A27]">
+          <p className="mt-3 inline-flex items-center gap-1.5 text-xs font-medium text-[#084028]">
             <BadgeCheck className="h-4 w-4" aria-hidden />
             Secure your spot with just 25% advance
           </p>
@@ -406,7 +406,7 @@ export function MobileTrekDetail({ trek }: { trek: TrekDetail }) {
           <a
             href={`tel:${siteConfig.phone.replace(/\s/g, "")}`}
             aria-label="Call us"
-            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#d0d5cc] bg-[#F7F8F6] text-[#2D5A27]"
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#d0d5cc] bg-[#F7F8F6] text-[#084028]"
           >
             <Phone className="h-5 w-5" aria-hidden />
           </a>

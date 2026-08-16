@@ -27,7 +27,7 @@ export function TreksTrustBar() {
             const Icon = item.icon;
             return (
               <li key={item.label} className="flex flex-col items-center text-center">
-                <Icon className="h-6 w-6 text-[#2D5A27]" aria-hidden />
+                <Icon className="h-6 w-6 text-[#084028]" aria-hidden />
                 <p className="mt-2 text-xs font-semibold text-[#243528] md:text-[13px]">
                   {item.label}
                 </p>

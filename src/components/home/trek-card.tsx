@@ -92,18 +92,18 @@ export function TrekCard({ trek }: TrekCardProps) {
           </div>
 
           <p className="inline-flex items-center gap-1 text-[12px] text-[#6b7668]">
-            <MapPin className="h-3 w-3 text-[#6b8f3c]" aria-hidden />
+            <MapPin className="h-3 w-3 text-[#388030]" aria-hidden />
             {trek.location}
           </p>
 
           <div className="mt-auto flex items-end justify-between gap-2 border-t border-[#eef1ec] pt-2.5">
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-medium text-[#6b7668]">
               <span className="inline-flex items-center gap-1">
-                <CalendarDays className="h-3 w-3 text-[#6b8f3c]" aria-hidden />
+                <CalendarDays className="h-3 w-3 text-[#388030]" aria-hidden />
                 {trek.duration}
               </span>
               <span className="inline-flex items-center gap-1">
-                <Mountain className="h-3 w-3 text-[#6b8f3c]" aria-hidden />
+                <Mountain className="h-3 w-3 text-[#388030]" aria-hidden />
                 {trek.altitude}
               </span>
             </div>

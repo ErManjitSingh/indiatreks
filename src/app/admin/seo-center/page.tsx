@@ -213,11 +213,11 @@ export default function SeoCenterDashboardPage() {
                   {row.ok ? (
                     <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#22C55E]" aria-hidden />
                   ) : (
-                    <CircleDashed className="mt-0.5 h-4 w-4 shrink-0 text-[#F59E0B]" aria-hidden />
+                    <CircleDashed className="mt-0.5 h-4 w-4 shrink-0 text-[#F88008]" aria-hidden />
                   )}
                   <div>
                     <p className="font-semibold text-[#111827]">{row.name}</p>
-                    <p className={cn("text-xs", row.ok ? "text-[#16A34A]" : "text-[#D97706]")}>
+                    <p className={cn("text-xs", row.ok ? "text-[#16A34A]" : "text-[#E07000]")}>
                       {row.detail}
                     </p>
                   </div>
@@ -237,16 +237,16 @@ export default function SeoCenterDashboardPage() {
                   <Link
                     key={tile.href}
                     href={tile.href}
-                    className="flex flex-col items-center gap-1.5 rounded-xl border border-[#E8ECF1] bg-[#F9FAFB] px-2 py-3 text-center transition hover:border-[#2D5A27]/30 hover:bg-white"
+                    className="flex flex-col items-center gap-1.5 rounded-xl border border-[#E8ECF1] bg-[#F9FAFB] px-2 py-3 text-center transition hover:border-[#084028]/30 hover:bg-white"
                   >
-                    <Icon className="h-4 w-4 text-[#2D5A27]" aria-hidden />
+                    <Icon className="h-4 w-4 text-[#084028]" aria-hidden />
                     <span className="text-[10px] font-semibold text-[#374151]">{tile.label}</span>
                   </Link>
                 );
               })}
               <Link
                 href="/admin/seo-center/gtm"
-                className="flex flex-col items-center justify-center gap-1 rounded-xl border border-dashed border-[#C9DEC6] bg-[#F0FDF4] px-2 py-3 text-center text-[10px] font-bold text-[#2D5A27]"
+                className="flex flex-col items-center justify-center gap-1 rounded-xl border border-dashed border-[#C9DEC6] bg-[#F0FDF4] px-2 py-3 text-center text-[10px] font-bold text-[#084028]"
               >
                 + Add
               </Link>

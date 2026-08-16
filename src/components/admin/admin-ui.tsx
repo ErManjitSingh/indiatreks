@@ -55,10 +55,10 @@ export function AdminField({
 }
 
 export const adminInputClass =
-  "h-11 w-full rounded-xl border border-[#d0d5cc] bg-white px-3 text-sm outline-none focus:border-[#2D5A27]/50 focus:ring-2 focus:ring-[#2D5A27]/15";
+  "h-11 w-full rounded-xl border border-[#d0d5cc] bg-white px-3 text-sm outline-none focus:border-[#084028]/50 focus:ring-2 focus:ring-[#084028]/15";
 
 export const adminTextareaClass =
-  "min-h-[96px] w-full rounded-xl border border-[#d0d5cc] bg-white px-3 py-2 text-sm outline-none focus:border-[#2D5A27]/50 focus:ring-2 focus:ring-[#2D5A27]/15";
+  "min-h-[96px] w-full rounded-xl border border-[#d0d5cc] bg-white px-3 py-2 text-sm outline-none focus:border-[#084028]/50 focus:ring-2 focus:ring-[#084028]/15";
 
 export function AdminTable({ children }: { children: ReactNode }) {
   return (

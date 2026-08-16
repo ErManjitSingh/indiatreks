@@ -56,7 +56,7 @@ export function RecentBookingsToast({ className }: { className?: string }) {
     >
       <p className="flex items-start gap-2.5">
         <span
-          className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#eef5e6] text-[11px] font-bold text-[#2D5A27]"
+          className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#eef5e6] text-[11px] font-bold text-[#084028]"
           aria-hidden
         >
           {SAMPLE_BOOKINGS[index]?.charAt(0) ?? "T"}

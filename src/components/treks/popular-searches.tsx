@@ -34,7 +34,7 @@ export function PopularSearches({ items = [] }: { items?: PopularSearchItem[] })
       <div className="md:hidden">
         <div className="mb-3 flex items-center justify-between px-4">
           <h2 className="font-heading text-[15px] font-bold text-[#122016]">Popular Searches</h2>
-          <Link href="/treks" className="text-[12px] font-semibold text-[#2D5A27]">
+          <Link href="/treks" className="text-[12px] font-semibold text-[#084028]">
             View All &gt;
           </Link>
         </div>
@@ -70,7 +70,7 @@ export function PopularSearches({ items = [] }: { items?: PopularSearchItem[] })
           <Link
             key={item.label}
             href={item.href}
-            className="rounded-full border border-[#E5E7EB] bg-white px-3.5 py-1.5 text-sm font-medium text-[#111827] shadow-sm transition hover:border-[#2D5A27]/40 hover:text-[#2D5A27]"
+            className="rounded-full border border-[#E5E7EB] bg-white px-3.5 py-1.5 text-sm font-medium text-[#111827] shadow-sm transition hover:border-[#084028]/40 hover:text-[#084028]"
           >
             {item.label}
           </Link>

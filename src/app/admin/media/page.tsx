@@ -78,7 +78,7 @@ export default function AdminMediaPage() {
               accept="image/*,video/*,application/pdf"
               disabled={uploading}
               onChange={onUpload}
-              className="block w-full text-sm text-[#5c6b5f] file:mr-3 file:rounded-lg file:border-0 file:bg-[#2D5A27] file:px-3 file:py-2 file:text-sm file:font-semibold file:text-white"
+              className="block w-full text-sm text-[#5c6b5f] file:mr-3 file:rounded-lg file:border-0 file:bg-[#084028] file:px-3 file:py-2 file:text-sm file:font-semibold file:text-white"
             />
             {uploading ? <span className="shrink-0 text-xs text-[#5c6b5f]">Uploading…</span> : null}
           </div>
@@ -114,7 +114,7 @@ export default function AdminMediaPage() {
                       href={url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="block max-w-xs truncate text-sm font-medium text-[#2D5A27] hover:underline"
+                      className="block max-w-xs truncate text-sm font-medium text-[#084028] hover:underline"
                     >
                       {url || "—"}
                     </a>

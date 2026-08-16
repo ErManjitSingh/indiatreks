@@ -41,7 +41,7 @@ function ContactCard({
 }) {
   return (
     <div className="rounded-2xl border border-[#e3e8de] bg-white p-5 shadow-sm">
-      <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#eef4e8] text-[#2D5A27]">
+      <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#eef4e8] text-[#084028]">
         <Icon className="h-4 w-4" aria-hidden />
       </span>
       <h3 className="mt-4 font-heading text-sm font-bold text-[#14201a]">{title}</h3>
@@ -114,7 +114,7 @@ export function ContactPageContent() {
           <div className="grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-14">
             <div className="space-y-6">
               <div>
-                <p className="text-[11px] font-bold tracking-[0.2em] text-[#2D5A27] uppercase">
+                <p className="text-[11px] font-bold tracking-[0.2em] text-[#084028] uppercase">
                   Get in Touch
                 </p>
                 <h2 className="mt-3 font-display text-2xl font-semibold tracking-tight text-[#1a1a1a] md:text-3xl">
@@ -130,7 +130,7 @@ export function ContactPageContent() {
                 <ContactCard icon={Phone} title="Phone">
                   <a
                     href={`tel:${phoneHref}`}
-                    className="font-semibold text-[#2D5A27] hover:underline"
+                    className="font-semibold text-[#084028] hover:underline"
                   >
                     {phone}
                   </a>
@@ -140,7 +140,7 @@ export function ContactPageContent() {
                 <ContactCard icon={Mail} title="Email">
                   <a
                     href={`mailto:${email}`}
-                    className="break-all font-semibold text-[#2D5A27] hover:underline"
+                    className="break-all font-semibold text-[#084028] hover:underline"
                   >
                     {email}
                   </a>
@@ -152,7 +152,7 @@ export function ContactPageContent() {
                     href={waHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-semibold text-[#2D5A27] hover:underline"
+                    className="font-semibold text-[#084028] hover:underline"
                   >
                     Chat on WhatsApp
                   </a>
@@ -170,7 +170,7 @@ export function ContactPageContent() {
 
               <div className="rounded-2xl bg-[#f4f5f2] p-5">
                 <div className="flex items-start gap-3">
-                  <Clock3 className="mt-0.5 h-5 w-5 shrink-0 text-[#2D5A27]" aria-hidden />
+                  <Clock3 className="mt-0.5 h-5 w-5 shrink-0 text-[#084028]" aria-hidden />
                   <div>
                     <p className="font-heading text-sm font-bold text-[#14201a]">
                       Support Hours
@@ -190,7 +190,7 @@ export function ContactPageContent() {
                   <Link
                     key={link.href}
                     href={link.href}
-                    className="rounded-xl border border-[#e3e8de] bg-white px-4 py-3 transition hover:border-[#2D5A27]/30 hover:shadow-sm"
+                    className="rounded-xl border border-[#e3e8de] bg-white px-4 py-3 transition hover:border-[#084028]/30 hover:shadow-sm"
                   >
                     <p className="text-sm font-bold text-[#14201a]">{link.title}</p>
                     <p className="mt-0.5 text-xs text-[#6b7668]">{link.caption}</p>

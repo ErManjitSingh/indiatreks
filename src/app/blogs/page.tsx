@@ -174,7 +174,7 @@ export default async function BlogsPage({
                             className={cn(
                               "block px-3 py-2 text-sm hover:bg-[#F4F8F2]",
                               sort === option.value
-                                ? "font-semibold text-[#2D5A27]"
+                                ? "font-semibold text-[#084028]"
                                 : "text-[#374151]",
                             )}
                           >
@@ -195,7 +195,7 @@ export default async function BlogsPage({
 
                   <Link
                     href="/contact"
-                    className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-[#2D5A27] px-4 text-sm font-bold text-white shadow-sm transition hover:bg-[#244820]"
+                    className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-[#084028] px-4 text-sm font-bold text-white shadow-sm transition hover:bg-[#063321]"
                   >
                     <PencilLine className="h-3.5 w-3.5" aria-hidden />
                     Write For Us
@@ -209,8 +209,8 @@ export default async function BlogsPage({
                   className={cn(
                     "inline-flex h-9 items-center rounded-full border px-3.5 text-sm font-semibold transition",
                     !params.category
-                      ? "border-[#2D5A27] bg-[#2D5A27] text-white"
-                      : "border-[#D8E2D4] bg-white text-[#3F4A40] hover:border-[#2D5A27]/35 hover:bg-[#F4F8F2]",
+                      ? "border-[#084028] bg-[#084028] text-white"
+                      : "border-[#D8E2D4] bg-white text-[#3F4A40] hover:border-[#084028]/35 hover:bg-[#F4F8F2]",
                   )}
                 >
                   All
@@ -225,8 +225,8 @@ export default async function BlogsPage({
                       className={cn(
                         "inline-flex h-9 items-center rounded-full border px-3.5 text-sm font-semibold transition",
                         active
-                          ? "border-[#2D5A27] bg-[#2D5A27] text-white"
-                          : "border-[#D8E2D4] bg-white text-[#3F4A40] hover:border-[#2D5A27]/35 hover:bg-[#F4F8F2]",
+                          ? "border-[#084028] bg-[#084028] text-white"
+                          : "border-[#D8E2D4] bg-white text-[#3F4A40] hover:border-[#084028]/35 hover:bg-[#F4F8F2]",
                       )}
                     >
                       {cat.name} ({cat.count})
@@ -305,7 +305,7 @@ export default async function BlogsPage({
                                 className={cn(
                                   "inline-flex h-10 min-w-10 items-center justify-center rounded-xl border px-3 text-sm font-semibold transition",
                                   n === page
-                                    ? "border-[#2D5A27] bg-[#2D5A27] text-white"
+                                    ? "border-[#084028] bg-[#084028] text-white"
                                     : "border-[#D8E2D4] bg-white text-[#314034] hover:bg-[#F4F8F2]",
                                 )}
                               >
@@ -342,7 +342,7 @@ export default async function BlogsPage({
                   </p>
                   <Link
                     href="/blogs"
-                    className="mt-5 inline-flex h-10 items-center rounded-xl bg-[#2D5A27] px-4 text-sm font-bold text-white"
+                    className="mt-5 inline-flex h-10 items-center rounded-xl bg-[#084028] px-4 text-sm font-bold text-white"
                   >
                     View all blogs
                   </Link>

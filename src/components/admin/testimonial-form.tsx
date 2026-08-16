@@ -114,7 +114,7 @@ export function TestimonialForm({ initial }: { initial?: AdminDoc | null }) {
           <label className="flex h-11 items-center gap-2 text-sm text-[#333]">
             <input
               type="checkbox"
-              className="h-4 w-4 rounded border-[#d0d5cc] accent-[#2D5A27]"
+              className="h-4 w-4 rounded border-[#d0d5cc] accent-[#084028]"
               checked={form.featured}
               onChange={(e) => set("featured", e.target.checked)}
             />

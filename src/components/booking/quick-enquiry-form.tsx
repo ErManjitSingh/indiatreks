@@ -65,7 +65,7 @@ export function QuickEnquiryForm({
     return (
       <div className={cn("flex h-full flex-col", className)}>
         <div className="flex flex-1 flex-col items-center justify-center px-2 py-8 text-center">
-          <div className="inline-flex h-14 w-14 items-center justify-center rounded-full bg-[#E8F5E9] text-[#2D5A27]">
+          <div className="inline-flex h-14 w-14 items-center justify-center rounded-full bg-[#E8F5E9] text-[#084028]">
             <CheckCircle2 className="h-8 w-8" aria-hidden />
           </div>
           <h2 className="font-heading mt-4 text-xl font-bold text-[#1A1A1A]">
@@ -100,7 +100,7 @@ export function QuickEnquiryForm({
   return (
     <div className={cn("flex h-full flex-col", className)}>
       <div className="shrink-0 border-b border-[#e8ece6] pb-4">
-        <p className="text-xs font-semibold uppercase tracking-wide text-[#2D5A27]">
+        <p className="text-xs font-semibold uppercase tracking-wide text-[#084028]">
           Quick enquiry
         </p>
         <h2 className="font-heading mt-1 text-xl font-bold text-[#1A1A1A]">{trekTitle}</h2>

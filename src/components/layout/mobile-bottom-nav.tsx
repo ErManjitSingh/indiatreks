@@ -55,7 +55,7 @@ export function MobileBottomNav() {
                 href={item.href}
                 className={cn(
                   "flex h-full flex-col items-center justify-center gap-0.5 text-[10px] font-semibold",
-                  active ? "text-[#2D5A27]" : "text-[#9aa39a]",
+                  active ? "text-[#084028]" : "text-[#9aa39a]",
                 )}
               >
                 <Icon className="h-5 w-5" strokeWidth={active ? 2.25 : 1.7} aria-hidden />

@@ -69,7 +69,7 @@ export function TreksToolbar({
                   onClick={() => onViewChange(item.id)}
                   className={cn(
                     "inline-flex h-9 items-center gap-1 rounded-lg px-2.5 text-[11px] font-semibold",
-                    active ? "bg-[#2D5A27] text-white" : "text-[#6B7668]",
+                    active ? "bg-[#084028] text-white" : "text-[#6B7668]",
                   )}
                 >
                   <Icon className="h-3.5 w-3.5" aria-hidden />
@@ -85,7 +85,7 @@ export function TreksToolbar({
               onClick={onOpenCompare}
               className="inline-flex h-10 shrink-0 items-center gap-1 rounded-xl border border-[#E5E7EB] bg-white px-2.5 text-[11px] font-semibold text-[#314034]"
             >
-              <Scale className="h-3.5 w-3.5 text-[#2D5A27]" aria-hidden />
+              <Scale className="h-3.5 w-3.5 text-[#084028]" aria-hidden />
               Compare ({compareCount})
             </button>
           ) : null}
@@ -100,7 +100,7 @@ export function TreksToolbar({
             <button
               type="button"
               onClick={onOpenFilters}
-              className="inline-flex items-center gap-1 text-[12px] font-semibold text-[#2D5A27]"
+              className="inline-flex items-center gap-1 text-[12px] font-semibold text-[#084028]"
             >
               <Filter className="h-3.5 w-3.5" aria-hidden />
               Filters
@@ -112,7 +112,7 @@ export function TreksToolbar({
       {/* Desktop toolbar */}
       <div className="hidden flex-col gap-3 rounded-xl border border-[#E5EBE3] bg-white px-3.5 py-3 shadow-sm sm:flex-row sm:items-center sm:justify-between md:flex">
         <p className="inline-flex items-center gap-2 text-sm text-[#6B7668] md:text-[15px]">
-          <Filter className="h-4 w-4 text-[#2D5A27]" aria-hidden />
+          <Filter className="h-4 w-4 text-[#084028]" aria-hidden />
           <span>
             Showing{" "}
             <span className="font-heading font-bold text-[#122016]">{resultsCount}</span> Treks
@@ -126,7 +126,7 @@ export function TreksToolbar({
               aria-label="Sort treks"
               value={sort}
               onChange={(event) => onSortChange(event.target.value as TrekSortOption)}
-              className="h-9 rounded-lg border border-[#D8E2D4] bg-white px-2.5 text-sm font-semibold text-[#314034] outline-none focus:border-[#2D5A27]/40"
+              className="h-9 rounded-lg border border-[#D8E2D4] bg-white px-2.5 text-sm font-semibold text-[#314034] outline-none focus:border-[#084028]/40"
             >
               <option value="popularity">Popularity</option>
               <option value="newest">Newest</option>
@@ -156,7 +156,7 @@ export function TreksToolbar({
                   className={cn(
                     "h-8 w-8 rounded-md",
                     view === item.id &&
-                      "bg-white text-[#2D5A27] shadow-sm hover:bg-white hover:text-[#2D5A27]",
+                      "bg-white text-[#084028] shadow-sm hover:bg-white hover:text-[#084028]",
                   )}
                   onClick={() => onViewChange(item.id)}
                 >
@@ -172,10 +172,10 @@ export function TreksToolbar({
               onClick={onOpenCompare}
               className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#D8E2D4] bg-white px-3 text-sm font-semibold text-[#314034] transition hover:bg-[#F4F8F2]"
             >
-              <Scale className="h-3.5 w-3.5 text-[#2D5A27]" aria-hidden />
+              <Scale className="h-3.5 w-3.5 text-[#084028]" aria-hidden />
               Compare
               {compareCount > 0 ? (
-                <span className="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-[#2D5A27] px-1 text-[10px] font-bold text-white">
+                <span className="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-[#084028] px-1 text-[10px] font-bold text-white">
                   {compareCount}
                 </span>
               ) : null}

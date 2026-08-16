@@ -15,7 +15,7 @@ export function TrustBadges({ className }: { className?: string }) {
             key={label}
             className="flex items-center gap-2 rounded-xl border border-[#e8ece6] bg-white px-2.5 py-2 text-xs font-medium text-[#333]"
           >
-            <Icon className="h-3.5 w-3.5 shrink-0 text-[#2D5A27]" />
+            <Icon className="h-3.5 w-3.5 shrink-0 text-[#084028]" />
             <span>{label}</span>
           </div>
         );

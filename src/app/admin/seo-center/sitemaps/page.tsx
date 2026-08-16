@@ -85,7 +85,7 @@ export default function SitemapsPage() {
           <p>
             Public index:{" "}
             <a
-              className="font-medium text-[#2D5A27] hover:underline"
+              className="font-medium text-[#084028] hover:underline"
               href="https://treks.indiaholidaydestination.com/sitemap.xml"
               target="_blank"
               rel="noreferrer"
@@ -96,7 +96,7 @@ export default function SitemapsPage() {
           <p>
             Blogs feed:{" "}
             <a
-              className="font-medium text-[#2D5A27] hover:underline"
+              className="font-medium text-[#084028] hover:underline"
               href="https://treks.indiaholidaydestination.com/sitemaps/blogs.xml"
               target="_blank"
               rel="noreferrer"

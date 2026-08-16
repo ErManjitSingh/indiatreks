@@ -26,7 +26,7 @@ export function TrekTrustIconBar() {
         <ul className="grid grid-cols-2 gap-4 py-8 sm:grid-cols-3 lg:grid-cols-6">
           {items.map(({ label, icon: Icon }) => (
             <li key={label} className="flex flex-col items-center gap-2 text-center">
-              <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-white text-[#2D5A27] shadow-sm ring-1 ring-[#e0e8de]">
+              <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-white text-[#084028] shadow-sm ring-1 ring-[#e0e8de]">
                 <Icon className="h-5 w-5" aria-hidden />
               </span>
               <p className="text-xs font-semibold leading-snug text-[#1A1A1A]">{label}</p>

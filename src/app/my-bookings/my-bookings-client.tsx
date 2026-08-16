@@ -52,8 +52,8 @@ function MyBookingsContent() {
             className={cn(
               "shrink-0 rounded-xl border px-4 py-2 text-sm font-medium transition",
               tab === item.id
-                ? "border-[#2D5A27] bg-[#2D5A27] text-white"
-                : "border-[#e8ece6] bg-white text-[#333] hover:border-[#2D5A27]/40",
+                ? "border-[#084028] bg-[#084028] text-white"
+                : "border-[#e8ece6] bg-white text-[#333] hover:border-[#084028]/40",
             )}
           >
             {item.label}
@@ -87,7 +87,7 @@ function MyBookingsContent() {
                   </p>
                 </div>
                 <div className="flex flex-wrap gap-2">
-                  <span className="rounded-lg border border-[#e8ece6] bg-[#F7F8F6] px-2.5 py-1 text-xs font-semibold capitalize text-[#2D5A27]">
+                  <span className="rounded-lg border border-[#e8ece6] bg-[#F7F8F6] px-2.5 py-1 text-xs font-semibold capitalize text-[#084028]">
                     {booking.status}
                   </span>
                   <span className="rounded-lg border border-[#e8ece6] bg-[#F7F8F6] px-2.5 py-1 text-xs font-semibold capitalize text-[#333]">

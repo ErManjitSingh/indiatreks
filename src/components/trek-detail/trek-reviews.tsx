@@ -19,7 +19,7 @@ export function TrekReviews({ trek }: { trek: TrekDetail }) {
     <section id="reviews" data-trek-section="reviews" className="scroll-mt-28 border-t border-[#e8ece6] pt-8">
       <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#2D5A27]">
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#084028]">
             Customer Reviews
           </p>
           <h2 className="mt-1 font-heading text-2xl font-bold text-[#1A1A1A]">

@@ -16,7 +16,7 @@ export function TrekCollectionPromo() {
     <article className="overflow-hidden rounded-xl border border-[#E8DFD0] bg-[#F3EDE3]">
       <div className="grid gap-4 p-5 md:grid-cols-[1fr_auto] md:items-center md:p-6">
         <div className="max-w-md">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#2D5A27]">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#084028]">
             Editor&apos;s Choice
           </p>
           <h3 className="mt-2 font-heading text-2xl font-bold text-[#1A1A1A]">

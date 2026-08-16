@@ -85,7 +85,7 @@ export function PaymentSuccessClient() {
             }`}
           >
             <Check
-              className={`h-8 w-8 text-[#2D5A27] transition-transform duration-700 delay-150 ${
+              className={`h-8 w-8 text-[#084028] transition-transform duration-700 delay-150 ${
                 animateIn ? "scale-100" : "scale-0"
               }`}
               strokeWidth={2.5}
@@ -122,7 +122,7 @@ export function PaymentSuccessClient() {
                 </div>
                 <div className="mt-2 flex items-center justify-between gap-3">
                   <span className="text-muted-foreground">Advance paid</span>
-                  <span className="font-semibold text-[#2D5A27]">
+                  <span className="font-semibold text-[#084028]">
                     {formatCurrency(booking.pricing.advancePayment)}
                   </span>
                 </div>

@@ -50,7 +50,7 @@ export function StickyContactBar() {
       <Link
         href={telHref}
         aria-label="Call us"
-        className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-[#244820] bg-[#2D5A27] text-white shadow-[0_8px_20px_rgba(45,90,39,0.35)]"
+        className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-[#063321] bg-[#084028] text-white shadow-[0_8px_20px_rgba(45,90,39,0.35)]"
       >
         <Phone className="h-5 w-5" aria-hidden />
       </Link>

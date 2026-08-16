@@ -137,7 +137,7 @@ function MobileHero() {
         <div className="mt-5 flex flex-wrap items-center gap-3">
           <Link
             href="/treks"
-            className="inline-flex items-center gap-1.5 rounded-full border border-[#244820] bg-[#2D5A27] px-5 py-2.5 text-xs font-bold !text-white"
+            className="inline-flex items-center gap-1.5 rounded-full border border-[#063321] bg-[#084028] px-5 py-2.5 text-xs font-bold !text-white"
           >
             Explore Treks
             <ArrowRight className="h-3.5 w-3.5" aria-hidden />
@@ -194,8 +194,8 @@ function MobileSearchCard() {
           onSearch();
         }}
       >
-        <p className="mb-3 inline-flex items-center gap-1.5 text-[11px] font-extrabold tracking-[0.12em] text-[#2D5A27] uppercase">
-          <Mountain className="h-3.5 w-3.5 text-[#6b8f3c]" aria-hidden />
+        <p className="mb-3 inline-flex items-center gap-1.5 text-[11px] font-extrabold tracking-[0.12em] text-[#084028] uppercase">
+          <Mountain className="h-3.5 w-3.5 text-[#388030]" aria-hidden />
           Find Your Perfect Trek
         </p>
 
@@ -274,7 +274,7 @@ function MiniField({
   return (
     <label className="relative rounded-xl border border-[#e8ece6] bg-[#f8faf7] px-2 py-2">
       <span className="mb-1 flex items-center gap-1 text-[9px] font-semibold tracking-wide text-[#6b7668] uppercase">
-        <Icon className="h-3 w-3 text-[#6b8f3c]" aria-hidden />
+        <Icon className="h-3 w-3 text-[#388030]" aria-hidden />
         {label}
       </span>
       <select
@@ -328,7 +328,7 @@ function MobileDestinations() {
     <section className="px-4 pt-7" aria-labelledby="mobile-destinations-heading">
       <div className="mb-4 flex items-end justify-between gap-3">
         <div>
-          <p className="inline-flex items-center gap-1.5 text-[10px] font-bold tracking-[0.18em] text-[#6b8f3c] uppercase">
+          <p className="inline-flex items-center gap-1.5 text-[10px] font-bold tracking-[0.18em] text-[#388030] uppercase">
             <Mountain className="h-3.5 w-3.5" aria-hidden />
             Explore India
           </p>
@@ -344,7 +344,7 @@ function MobileDestinations() {
         </div>
         <Link
           href="/destinations"
-          className="inline-flex shrink-0 items-center gap-1 rounded-full border border-[#2D5A27]/20 bg-white px-3 py-1.5 text-[11px] font-bold text-[#2D5A27]"
+          className="inline-flex shrink-0 items-center gap-1 rounded-full border border-[#084028]/20 bg-white px-3 py-1.5 text-[11px] font-bold text-[#084028]"
         >
           View All
           <ArrowRight className="h-3.5 w-3.5" aria-hidden />
@@ -369,7 +369,7 @@ function MobileDestinations() {
                 className="object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
-              <span className="absolute top-3 left-3 rounded-md bg-[#2D5A27] px-2 py-1 text-[9px] font-extrabold tracking-[0.06em] text-white uppercase shadow-sm">
+              <span className="absolute top-3 left-3 rounded-md bg-[#084028] px-2 py-1 text-[9px] font-extrabold tracking-[0.06em] text-white uppercase shadow-sm">
                 {dest.badge}
               </span>
               <div className="absolute inset-x-0 bottom-0 p-3">
@@ -414,7 +414,7 @@ function DestMeta({
 }) {
   return (
     <div className="min-w-0 text-center">
-      <Icon className="mx-auto mb-1 h-3.5 w-3.5 text-[#6b8f3c]" strokeWidth={1.8} aria-hidden />
+      <Icon className="mx-auto mb-1 h-3.5 w-3.5 text-[#388030]" strokeWidth={1.8} aria-hidden />
       <p className="truncate text-[9px] font-semibold leading-tight text-[#4d5a50]">{label}</p>
     </div>
   );
@@ -432,7 +432,7 @@ function MobileWhyStats() {
             key={stat.label}
             className="rounded-2xl bg-white px-3.5 py-3.5 shadow-[0_4px_14px_rgba(15,23,42,0.04)] ring-1 ring-[#e8ece6]"
           >
-            <p className="font-heading text-lg font-extrabold text-[#2D5A27]">{stat.value}</p>
+            <p className="font-heading text-lg font-extrabold text-[#084028]">{stat.value}</p>
             <p className="mt-1 text-[11px] leading-snug text-[#6b7668]">{stat.label}</p>
           </li>
         ))}
@@ -449,7 +449,7 @@ function MobileExpertCta() {
 
   return (
     <section className="px-4 pt-6 pb-8">
-      <div className="relative overflow-hidden rounded-2xl bg-[#2D5A27] px-4 py-5 text-white">
+      <div className="relative overflow-hidden rounded-2xl bg-[#084028] px-4 py-5 text-white">
         <div className="max-w-[75%]">
           <p className="font-heading text-[15px] font-bold leading-snug">
             Not sure which trek is for you?

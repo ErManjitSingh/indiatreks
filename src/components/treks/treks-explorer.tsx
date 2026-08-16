@@ -237,7 +237,7 @@ export function TreksExplorer({ initialTreks }: TreksExplorerProps) {
           <h2 className="font-heading text-[15px] font-bold text-[#122016]">
             {banner.shortLabel}
           </h2>
-          <span className="text-[12px] font-semibold text-[#2D5A27]">
+          <span className="text-[12px] font-semibold text-[#084028]">
             {results.length} trek{results.length === 1 ? "" : "s"}
           </span>
         </div>
@@ -277,7 +277,7 @@ export function TreksExplorer({ initialTreks }: TreksExplorerProps) {
                 </p>
                 <Button
                   type="button"
-                  className="mt-5 bg-[#2D5A27] hover:bg-[#244820]"
+                  className="mt-5 bg-[#084028] hover:bg-[#063321]"
                   onClick={() => pushFilters({ ...filters, view: "grid" })}
                 >
                   Back to Grid
@@ -441,7 +441,7 @@ function Pagination({
           className={cn(
             "inline-flex h-9 w-9 items-center justify-center rounded-md text-sm font-semibold transition",
             item === page
-              ? "border border-[#2D5A27] bg-[#2D5A27] text-white shadow-sm"
+              ? "border border-[#084028] bg-[#084028] text-white shadow-sm"
               : "border border-border bg-white text-foreground hover:bg-muted",
           )}
           onClick={() => onChange(item)}

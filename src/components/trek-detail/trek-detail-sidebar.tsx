@@ -43,7 +43,7 @@ export function TrekDetailSidebar({ trek }: { trek: TrekDetail }) {
             </p>
             <span className="text-sm text-muted-foreground">/ person</span>
             {discount ? (
-              <span className="rounded-md bg-[#2D5A27] px-2 py-0.5 text-[11px] font-bold text-white">
+              <span className="rounded-md bg-[#084028] px-2 py-0.5 text-[11px] font-bold text-white">
                 {discount}% OFF
               </span>
             ) : null}
@@ -63,7 +63,7 @@ export function TrekDetailSidebar({ trek }: { trek: TrekDetail }) {
             asChild
             variant="outline"
             size="lg"
-            className="w-full border-[#2D5A27]/30 bg-white text-[#2D5A27] hover:bg-[#E8F5E9]"
+            className="w-full border-[#084028]/30 bg-white text-[#084028] hover:bg-[#E8F5E9]"
           >
             <a href={enquireHref} target="_blank" rel="noreferrer">
               <MessageCircle className="h-4 w-4" aria-hidden />
@@ -71,7 +71,7 @@ export function TrekDetailSidebar({ trek }: { trek: TrekDetail }) {
             </a>
           </Button>
 
-          <ul className="flex flex-wrap gap-x-3 gap-y-1.5 pt-1 text-[11px] font-medium text-[#2D5A27]">
+          <ul className="flex flex-wrap gap-x-3 gap-y-1.5 pt-1 text-[11px] font-medium text-[#084028]">
             <li className="inline-flex items-center gap-1">
               <ShieldCheck className="h-3.5 w-3.5" aria-hidden />
               Secure Booking

@@ -82,7 +82,7 @@ export function HeroSearch() {
           aria-label="Find your perfect trek"
         >
           <p className="mb-3 inline-flex items-center gap-1.5 text-[11px] font-extrabold tracking-[0.14em] text-[#1B3022] uppercase">
-            <Mountain className="h-3.5 w-3.5 text-[#6b8f3c]" aria-hidden />
+            <Mountain className="h-3.5 w-3.5 text-[#388030]" aria-hidden />
             Find Your Perfect Trek
           </p>
 
@@ -198,7 +198,7 @@ export function HeroSearch() {
             <div className="flex items-stretch p-2.5 sm:col-span-2 lg:col-span-1 lg:p-3">
               <button
                 type="submit"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[#244820] bg-[#2D5A27] px-4 py-3 text-xs font-extrabold !text-white transition hover:bg-[#244820] sm:text-sm lg:min-w-[10rem]"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[#063321] bg-[#084028] px-4 py-3 text-xs font-extrabold !text-white transition hover:bg-[#063321] sm:text-sm lg:min-w-[10rem]"
               >
                 <Search className="h-3.5 w-3.5" aria-hidden />
                 Find Your Trek
@@ -214,7 +214,7 @@ export function HeroSearch() {
                   key={item.label}
                   className="inline-flex items-center gap-1.5 text-[10px] font-semibold text-[#3d4a3a] sm:text-[11px]"
                 >
-                  <Icon className="h-3.5 w-3.5 text-[#6b8f3c]" aria-hidden />
+                  <Icon className="h-3.5 w-3.5 text-[#388030]" aria-hidden />
                   {item.label}
                 </span>
               );
@@ -243,7 +243,7 @@ function MobileField({
 }) {
   return (
     <label className="relative flex items-center gap-2.5 rounded-xl border border-[#e5e7eb] bg-[#f8faf8] px-3 py-2.5">
-      <Icon className="h-4 w-4 shrink-0 text-[#6b8f3c]" aria-hidden />
+      <Icon className="h-4 w-4 shrink-0 text-[#388030]" aria-hidden />
       <span className="sr-only">{label}</span>
       <select
         className="h-7 w-full appearance-none bg-transparent pr-6 text-[13px] font-semibold text-[#14201a] outline-none"
@@ -291,7 +291,7 @@ function DesktopField({
       )}
     >
       <span className="inline-flex items-center gap-1.5 text-[9px] font-semibold tracking-[0.14em] text-[#6b7668] uppercase sm:text-[10px]">
-        <Icon className="h-3.5 w-3.5 text-[#6b8f3c]" aria-hidden />
+        <Icon className="h-3.5 w-3.5 text-[#388030]" aria-hidden />
         {label}
       </span>
       <span className="relative">

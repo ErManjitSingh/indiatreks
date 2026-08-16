@@ -93,7 +93,7 @@ export function HomeTrekCollections({
           </h2>
           <Link
             href={viewAllHref}
-            className="inline-flex items-center gap-1 text-xs font-bold text-[#2D5A27]"
+            className="inline-flex items-center gap-1 text-xs font-bold text-[#084028]"
           >
             View All
             <ArrowRight className="h-3.5 w-3.5" aria-hidden />
@@ -104,7 +104,7 @@ export function HomeTrekCollections({
 
         {tab === "near-you" ? (
           <p className="mt-2 mb-3 inline-flex items-center gap-1 text-[11px] text-[#6b7668]">
-            <MapPin className="h-3 w-3 text-[#6b8f3c]" aria-hidden />
+            <MapPin className="h-3 w-3 text-[#388030]" aria-hidden />
             Showing treks in {nearLabel}
           </p>
         ) : (
@@ -152,7 +152,7 @@ export function HomeTrekCollections({
 
       <Container className="relative z-[1]">
         <div className="mb-6 flex flex-col items-center text-center md:mb-8">
-          <Mountain className="mb-2 h-7 w-7 text-[#6b8f3c]" strokeWidth={1.4} aria-hidden />
+          <Mountain className="mb-2 h-7 w-7 text-[#388030]" strokeWidth={1.4} aria-hidden />
           <h2
             id="home-trek-collections"
             className="font-heading text-3xl font-extrabold tracking-tight text-[#14201a] md:text-[2.15rem]"
@@ -295,7 +295,7 @@ function TrekCardSlider({
               onClick={() => emblaApi?.scrollTo(index)}
               className={cn(
                 "h-1.5 rounded-full transition-all",
-                index === selected ? "w-5 bg-[#2D5A27]" : "w-1.5 bg-[#c5d0c0] hover:bg-[#9bb08e]",
+                index === selected ? "w-5 bg-[#084028]" : "w-1.5 bg-[#c5d0c0] hover:bg-[#9bb08e]",
               )}
             />
           ))}
@@ -326,8 +326,8 @@ function SliderBtn({
       className={cn(
         "inline-flex h-10 w-10 items-center justify-center rounded-full border shadow-md transition",
         active
-          ? "border-[#2D5A27] bg-[#2D5A27] text-white hover:bg-[#244820]"
-          : "border-[#e0e6dc] bg-white text-[#14201a] hover:border-[#2D5A27]/40",
+          ? "border-[#084028] bg-[#084028] text-white hover:bg-[#063321]"
+          : "border-[#e0e6dc] bg-white text-[#14201a] hover:border-[#084028]/40",
         className,
       )}
     >
@@ -373,8 +373,8 @@ function TabPills({
               "shrink-0 rounded-full border px-3.5 py-2 text-xs font-bold transition",
               compact ? "px-3 py-1.5 text-[11px]" : "md:px-4 md:text-sm",
               active
-                ? "border-[#2D5A27] bg-[#2D5A27] text-white shadow-sm"
-                : "border-[#d7e0d4] bg-white text-[#3d4a3f] hover:border-[#2D5A27]/40",
+                ? "border-[#084028] bg-[#084028] text-white shadow-sm"
+                : "border-[#d7e0d4] bg-white text-[#3d4a3f] hover:border-[#084028]/40",
             )}
           >
             {label}
@@ -391,7 +391,7 @@ function EmptyState({ href }: { href: string }) {
       <p className="text-sm text-[#445045]">No treks in this collection yet.</p>
       <Link
         href={href}
-        className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-[#2D5A27] hover:underline"
+        className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-[#084028] hover:underline"
       >
         Browse all treks
         <ArrowRight className="h-3.5 w-3.5" aria-hidden />

@@ -54,7 +54,7 @@ export function BlogsSection() {
           >
             Latest Blogs
           </h2>
-          <Link href="/blogs" className="inline-flex items-center gap-1 text-xs font-bold text-[#2D5A27]">
+          <Link href="/blogs" className="inline-flex items-center gap-1 text-xs font-bold text-[#084028]">
             View All
             <ArrowRight className="h-3.5 w-3.5" aria-hidden />
           </Link>
@@ -62,8 +62,8 @@ export function BlogsSection() {
 
         {/* Desktop header */}
         <div className="mb-8 hidden flex-col items-center text-center md:flex">
-          <Mountain className="mb-2 h-7 w-7 text-[#6b8f3c]" strokeWidth={1.4} aria-hidden />
-          <p className="inline-flex items-center gap-1.5 text-[11px] font-bold tracking-[0.18em] text-[#2D5A27] uppercase">
+          <Mountain className="mb-2 h-7 w-7 text-[#388030]" strokeWidth={1.4} aria-hidden />
+          <p className="inline-flex items-center gap-1.5 text-[11px] font-bold tracking-[0.18em] text-[#084028] uppercase">
             <PencilLine className="h-3.5 w-3.5" aria-hidden />
             Travel Journal
           </p>
@@ -75,7 +75,7 @@ export function BlogsSection() {
           </p>
           <Link
             href="/blogs"
-            className="mt-5 inline-flex items-center gap-1.5 rounded-full border border-[#2D5A27]/20 bg-white px-4 py-2 text-sm font-bold text-[#2D5A27] transition hover:bg-[#EAF4E8]"
+            className="mt-5 inline-flex items-center gap-1.5 rounded-full border border-[#084028]/20 bg-white px-4 py-2 text-sm font-bold text-[#084028] transition hover:bg-[#EAF4E8]"
           >
             View All Blogs
             <ArrowRight className="h-4 w-4" aria-hidden />

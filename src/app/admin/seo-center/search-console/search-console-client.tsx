@@ -554,7 +554,7 @@ export default function SearchConsolePage() {
 
 function BarChartMini() {
   return (
-    <svg viewBox="0 0 64 48" className="h-10 w-14 text-[#2D5A27]" aria-hidden>
+    <svg viewBox="0 0 64 48" className="h-10 w-14 text-[#084028]" aria-hidden>
       <rect x="6" y="28" width="8" height="14" rx="2" fill="currentColor" opacity="0.35" />
       <rect x="20" y="18" width="8" height="24" rx="2" fill="currentColor" opacity="0.55" />
       <rect x="34" y="10" width="8" height="32" rx="2" fill="currentColor" opacity="0.75" />

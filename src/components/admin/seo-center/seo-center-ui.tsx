@@ -80,7 +80,7 @@ export function SeoCenterHero({
         <div className="absolute inset-0 bg-gradient-to-r from-white via-white/90 to-white/45" />
       </div>
       <div className="relative px-5 py-6 md:px-7 md:py-7">
-        <p className="text-[11px] font-bold tracking-[0.16em] text-[#2D5A27] uppercase">SEO Center</p>
+        <p className="text-[11px] font-bold tracking-[0.16em] text-[#084028] uppercase">SEO Center</p>
         <div className="mt-1 flex flex-wrap items-center gap-2">
           <h1 className="font-heading text-2xl font-bold tracking-tight text-[#111827] md:text-[1.75rem]">
             {title}
@@ -109,8 +109,8 @@ export function SeoCenterNav() {
             className={cn(
               "inline-flex shrink-0 items-center rounded-full border px-3.5 py-2 text-xs font-semibold transition",
               active
-                ? "border-[#2D5A27] bg-[#2D5A27] text-white shadow-sm"
-                : "border-[#d8e0d4] bg-white text-[#374151] hover:border-[#2D5A27]/40",
+                ? "border-[#084028] bg-[#084028] text-white shadow-sm"
+                : "border-[#d8e0d4] bg-white text-[#374151] hover:border-[#084028]/40",
             )}
           >
             {item.label}
@@ -124,8 +124,8 @@ export function SeoCenterNav() {
           className={cn(
             "inline-flex items-center gap-1 rounded-full border px-3.5 py-2 text-xs font-semibold transition",
             moreActive
-              ? "border-[#2D5A27] bg-[#2D5A27] text-white"
-              : "border-[#d8e0d4] bg-white text-[#374151] hover:border-[#2D5A27]/40",
+              ? "border-[#084028] bg-[#084028] text-white"
+              : "border-[#d8e0d4] bg-white text-[#374151] hover:border-[#084028]/40",
           )}
         >
           More

@@ -28,7 +28,7 @@ const chips = ["All", "Himachal", "Dharamshala", "Uttarakhand", "Ladakh", "Kashm
 
 const listBadges: Record<string, { label: string; className: string }> = {
   "himachal-pradesh": { label: "POPULAR", className: "bg-[#3B82F6] text-white" },
-  dharamshala: { label: "NEW", className: "bg-[#2D5A27] text-white" },
+  dharamshala: { label: "NEW", className: "bg-[#084028] text-white" },
   "mcleod-ganj": { label: "HOT", className: "bg-[#F97316] text-white" },
   uttarakhand: { label: "SPIRITUAL", className: "bg-[#7C3AED] text-white" },
   "jammu-kashmir": { label: "ADVENTURE", className: "bg-[#F97316] text-white" },
@@ -119,7 +119,7 @@ export function DestinationsMobilePage() {
           </Link>
           <div className="text-center">
             <p className="font-heading text-sm font-bold text-[#14201a]">Destinations</p>
-            <p className="text-[10px] tracking-[0.12em] text-[#6b8f3c] uppercase">Explore India</p>
+            <p className="text-[10px] tracking-[0.12em] text-[#388030] uppercase">Explore India</p>
           </div>
           <Link href="/wishlist" className="p-2 text-[#14201a]" aria-label="Wishlist">
             <Heart className="h-4 w-4" />
@@ -141,7 +141,7 @@ export function DestinationsMobilePage() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search Dharamshala, McLeod Ganj…"
-              className="h-11 w-full rounded-xl border border-[#e1e5de] bg-white pr-3 pl-10 text-sm text-[#14201a] outline-none placeholder:text-[#9aa39a] focus:border-[#2D5A27]/40"
+              className="h-11 w-full rounded-xl border border-[#e1e5de] bg-white pr-3 pl-10 text-sm text-[#14201a] outline-none placeholder:text-[#9aa39a] focus:border-[#084028]/40"
             />
           </label>
           <button
@@ -192,7 +192,7 @@ export function DestinationsMobilePage() {
               </p>
               <Link
                 href="/treks?destination=Dharamshala"
-                className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-xs font-bold text-[#2D5A27]"
+                className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-xs font-bold text-[#084028]"
               >
                 Explore Dharamshala Treks
                 <ArrowRight className="h-3.5 w-3.5" />
@@ -205,7 +205,7 @@ export function DestinationsMobilePage() {
           {filtered.map((dest) => {
             const badge = listBadges[dest.slug] ?? {
               label: dest.badge,
-              className: "bg-[#2D5A27] text-white",
+              className: "bg-[#084028] text-white",
             };
             return (
               <li
@@ -261,13 +261,13 @@ export function DestinationsMobilePage() {
                     <div className="mt-2.5 flex items-center justify-between">
                       <p className="text-[11px] text-[#6b7668]">
                         Starting from{" "}
-                        <span className="font-heading text-[13px] font-extrabold text-[#2D5A27]">
+                        <span className="font-heading text-[13px] font-extrabold text-[#084028]">
                           ₹{(priceFrom[dest.slug] ?? 4999).toLocaleString("en-IN")}
                         </span>
                       </p>
                       <Link
                         href={getDestinationShowcaseHref(dest.slug, dest.name)}
-                        className="inline-flex items-center gap-0.5 text-[11px] font-bold text-[#2D5A27]"
+                        className="inline-flex items-center gap-0.5 text-[11px] font-bold text-[#084028]"
                       >
                         Explore
                         <ArrowRight className="h-3 w-3" />
@@ -287,7 +287,7 @@ export function DestinationsMobilePage() {
 function Meta({ icon, label }: { icon: ReactNode; label: string }) {
   return (
     <div className="min-w-0">
-      <span className="mb-0.5 inline-flex text-[#6b8f3c]">{icon}</span>
+      <span className="mb-0.5 inline-flex text-[#388030]">{icon}</span>
       <p className="truncate text-[9px] font-medium text-[#6b7668]">{label}</p>
     </div>
   );

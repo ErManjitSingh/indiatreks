@@ -21,7 +21,7 @@ export function ExpertStatsBar() {
       <Container>
         <div className="flex flex-col gap-6 py-5 lg:flex-row lg:items-center lg:justify-between lg:gap-8 lg:py-6">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-5">
-            <span className="hidden shrink-0 text-[#6b8f3c] sm:inline-flex">
+            <span className="hidden shrink-0 text-[#388030] sm:inline-flex">
               <Mountain className="h-10 w-10" strokeWidth={1.25} aria-hidden />
             </span>
             <ul className="grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-4 sm:gap-x-8">

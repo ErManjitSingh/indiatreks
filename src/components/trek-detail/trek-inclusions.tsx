@@ -49,7 +49,7 @@ function Checklist({
             <span
               className={cn(
                 "mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full",
-                tone === "success" ? "bg-[#E8F5E9] text-[#2D5A27]" : "bg-red-50 text-red-600",
+                tone === "success" ? "bg-[#E8F5E9] text-[#084028]" : "bg-red-50 text-red-600",
               )}
             >
               {icon}

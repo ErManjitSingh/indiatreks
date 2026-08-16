@@ -71,7 +71,7 @@ export function AccountShell({ children, title, description }: AccountShellProps
     <section className="min-h-[70vh] bg-[#F7F8F6] py-8 md:py-12">
       <Container>
         <div className="mb-6 md:mb-8">
-          <p className="text-xs font-semibold uppercase tracking-wide text-[#2D5A27]">
+          <p className="text-xs font-semibold uppercase tracking-wide text-[#084028]">
             My account
           </p>
           <h1 className="font-heading mt-1 text-2xl font-bold text-[#1A1A1A] md:text-3xl">
@@ -98,8 +98,8 @@ export function AccountShell({ children, title, description }: AccountShellProps
                       className={cn(
                         "flex items-center gap-2 rounded-xl border px-3.5 py-2.5 text-sm font-medium transition",
                         active
-                          ? "border-[#2D5A27] bg-[#2D5A27] text-white"
-                          : "border-[#e8ece6] bg-white text-[#333] hover:border-[#2D5A27]/40 hover:bg-white",
+                          ? "border-[#084028] bg-[#084028] text-white"
+                          : "border-[#e8ece6] bg-white text-[#333] hover:border-[#084028]/40 hover:bg-white",
                       )}
                     >
                       <Icon className="h-4 w-4 shrink-0" />

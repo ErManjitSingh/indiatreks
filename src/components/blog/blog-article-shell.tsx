@@ -156,7 +156,7 @@ export function BlogArticleShell({
   return (
     <>
       <div className="fixed left-0 top-0 z-[60] h-1 w-full bg-transparent">
-        <div className="h-full bg-[#2D5A27] transition-all duration-150" style={{ width: `${progress}%` }} />
+        <div className="h-full bg-[#084028] transition-all duration-150" style={{ width: `${progress}%` }} />
       </div>
 
       {/* Hero */}
@@ -193,7 +193,7 @@ export function BlogArticleShell({
           </nav>
 
           <div className="mt-5 flex flex-wrap items-center gap-3">
-            <span className="rounded-md bg-[#2D5A27] px-2.5 py-1 text-[10px] font-bold tracking-[0.1em] text-white uppercase">
+            <span className="rounded-md bg-[#084028] px-2.5 py-1 text-[10px] font-bold tracking-[0.1em] text-white uppercase">
               {blog.category || "Guide"}
             </span>
             <span className="inline-flex items-center gap-1.5 text-sm font-medium text-white/90">
@@ -253,7 +253,7 @@ export function BlogArticleShell({
                 <div>
                   <p className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#122016]">
                     By {authorName}
-                    <BadgeCheck className="h-4 w-4 text-[#2D5A27]" aria-hidden />
+                    <BadgeCheck className="h-4 w-4 text-[#084028]" aria-hidden />
                   </p>
                   <p className="mt-0.5 text-xs text-[#6B7668]">
                     {published || "Recently published"}
@@ -313,7 +313,7 @@ export function BlogArticleShell({
                       <ul className="mt-3 space-y-2">
                         {internalLinks.map((link) => (
                           <li key={link.url}>
-                            <Link href={link.url} className="text-sm font-medium text-[#2D5A27] hover:underline">
+                            <Link href={link.url} className="text-sm font-medium text-[#084028] hover:underline">
                               {link.title}
                             </Link>
                           </li>
@@ -327,7 +327,7 @@ export function BlogArticleShell({
                       <ul className="mt-3 space-y-2">
                         {related.treks.map((item) => (
                           <li key={item.slug}>
-                            <Link href={`/treks/${item.slug}`} className="text-sm font-medium text-[#2D5A27] hover:underline">
+                            <Link href={`/treks/${item.slug}`} className="text-sm font-medium text-[#084028] hover:underline">
                               {item.title || item.slug}
                             </Link>
                           </li>
@@ -343,7 +343,7 @@ export function BlogArticleShell({
                           <li key={item.slug}>
                             <Link
                               href={`/destinations/${item.slug}`}
-                              className="text-sm font-medium text-[#2D5A27] hover:underline"
+                              className="text-sm font-medium text-[#084028] hover:underline"
                             >
                               {item.name || item.slug}
                             </Link>
@@ -357,14 +357,14 @@ export function BlogArticleShell({
 
               <nav className="mt-10 flex items-center justify-between gap-4 border-t border-[#EEF2EC] pt-6 text-sm">
                 {previous ? (
-                  <Link href={`/blogs/${previous.slug}`} className="max-w-[45%] font-semibold text-[#2D5A27] hover:underline">
+                  <Link href={`/blogs/${previous.slug}`} className="max-w-[45%] font-semibold text-[#084028] hover:underline">
                     ← {previous.title}
                   </Link>
                 ) : (
                   <span />
                 )}
                 {next ? (
-                  <Link href={`/blogs/${next.slug}`} className="max-w-[45%] text-right font-semibold text-[#2D5A27] hover:underline">
+                  <Link href={`/blogs/${next.slug}`} className="max-w-[45%] text-right font-semibold text-[#084028] hover:underline">
                     {next.title} →
                   </Link>
                 ) : null}
@@ -376,7 +376,7 @@ export function BlogArticleShell({
               <div className="sticky top-24 space-y-5">
                 <div className="rounded-2xl border border-[#E5EBE3] bg-white p-5 shadow-sm">
                   <div className="flex items-start gap-3">
-                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#EAF4E8] text-[#2D5A27]">
+                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#EAF4E8] text-[#084028]">
                       <PencilLine className="h-4 w-4" aria-hidden />
                     </span>
                     <div>
@@ -388,7 +388,7 @@ export function BlogArticleShell({
                   </div>
                   <Link
                     href="/contact"
-                    className="mt-4 inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-xl bg-[#2D5A27] text-sm font-bold text-white transition hover:bg-[#244820]"
+                    className="mt-4 inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-xl bg-[#084028] text-sm font-bold text-white transition hover:bg-[#063321]"
                   >
                     Write For Us
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden />
@@ -412,7 +412,7 @@ export function BlogArticleShell({
                               />
                             </div>
                             <div className="min-w-0">
-                              <p className="line-clamp-2 text-sm font-semibold text-[#122016] group-hover:text-[#2D5A27]">
+                              <p className="line-clamp-2 text-sm font-semibold text-[#122016] group-hover:text-[#084028]">
                                 {post.title}
                               </p>
                               <p className="mt-1 text-xs text-[#6B7668]">
@@ -437,7 +437,7 @@ export function BlogArticleShell({
                             className="flex items-center justify-between rounded-lg px-2 py-2 text-sm text-[#3F4A40] transition hover:bg-[#F4F8F2]"
                           >
                             <span>{cat.name}</span>
-                            <span className="rounded-full bg-[#EAF4E8] px-2 py-0.5 text-xs font-semibold text-[#2D5A27]">
+                            <span className="rounded-full bg-[#EAF4E8] px-2 py-0.5 text-xs font-semibold text-[#084028]">
                               {cat.count}
                             </span>
                           </Link>
@@ -446,7 +446,7 @@ export function BlogArticleShell({
                     </ul>
                     <Link
                       href="/blogs"
-                      className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-[#2D5A27] hover:underline"
+                      className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-[#084028] hover:underline"
                     >
                       View All Categories
                       <ArrowRight className="h-3.5 w-3.5" aria-hidden />
@@ -474,11 +474,11 @@ export function BlogArticleShell({
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="Your email address"
-                      className="h-10 w-full rounded-xl border border-[#C9DEC6] bg-white px-3 text-sm outline-none focus:border-[#2D5A27]/50 focus:ring-2 focus:ring-[#2D5A27]/12"
+                      className="h-10 w-full rounded-xl border border-[#C9DEC6] bg-white px-3 text-sm outline-none focus:border-[#084028]/50 focus:ring-2 focus:ring-[#084028]/12"
                     />
                     <button
                       type="submit"
-                      className="inline-flex h-10 w-full items-center justify-center rounded-xl bg-[#2D5A27] text-sm font-bold text-white transition hover:bg-[#244820]"
+                      className="inline-flex h-10 w-full items-center justify-center rounded-xl bg-[#084028] text-sm font-bold text-white transition hover:bg-[#063321]"
                     >
                       {subscribed ? "Subscribed ✓" : "Subscribe"}
                     </button>

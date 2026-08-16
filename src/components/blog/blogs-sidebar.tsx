@@ -90,7 +90,7 @@ export function BlogsSidebar({
           value={q}
           onChange={(e) => setQ(e.target.value)}
           placeholder="Search blogs..."
-          className="h-11 w-full rounded-xl border border-[#DDE5D8] bg-white pl-10 pr-3 text-sm text-[#1A241C] outline-none transition placeholder:text-[#8A9484] focus:border-[#2D5A27]/45 focus:ring-2 focus:ring-[#2D5A27]/12"
+          className="h-11 w-full rounded-xl border border-[#DDE5D8] bg-white pl-10 pr-3 text-sm text-[#1A241C] outline-none transition placeholder:text-[#8A9484] focus:border-[#084028]/45 focus:ring-2 focus:ring-[#084028]/12"
         />
       </form>
 
@@ -113,20 +113,20 @@ export function BlogsSidebar({
                   className={cn(
                     "flex items-center gap-3 px-4 py-3 text-sm transition",
                     active
-                      ? "bg-[#EAF4E8] font-semibold text-[#2D5A27]"
+                      ? "bg-[#EAF4E8] font-semibold text-[#084028]"
                       : "text-[#3F4A40] hover:bg-[#F7FAF6]",
                   )}
                 >
                   <span
                     className={cn(
                       "inline-flex h-8 w-8 items-center justify-center rounded-lg",
-                      active ? "bg-[#2D5A27] text-white" : "bg-[#F1F5EF] text-[#5C6B5A]",
+                      active ? "bg-[#084028] text-white" : "bg-[#F1F5EF] text-[#5C6B5A]",
                     )}
                   >
                     <Icon className="h-4 w-4" aria-hidden />
                   </span>
                   <span className="min-w-0 flex-1 truncate">{item.name}</span>
-                  <span className={cn("text-xs", active ? "text-[#2D5A27]" : "text-[#8A9484]")}>
+                  <span className={cn("text-xs", active ? "text-[#084028]" : "text-[#8A9484]")}>
                     ({item.count})
                   </span>
                 </Link>
@@ -137,7 +137,7 @@ export function BlogsSidebar({
         <div className="border-t border-[#EEF2EC] p-3">
           <Link
             href="/blogs"
-            className="flex h-10 items-center justify-center rounded-xl border border-[#D8E2D4] text-sm font-semibold text-[#2D5A27] transition hover:bg-[#F4F8F2]"
+            className="flex h-10 items-center justify-center rounded-xl border border-[#D8E2D4] text-sm font-semibold text-[#084028] transition hover:bg-[#F4F8F2]"
           >
             View All Categories
           </Link>
@@ -156,11 +156,11 @@ export function BlogsSidebar({
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="Your email address"
-            className="h-11 w-full rounded-xl border border-[#C9DEC6] bg-white px-3 text-sm outline-none focus:border-[#2D5A27]/50 focus:ring-2 focus:ring-[#2D5A27]/12"
+            className="h-11 w-full rounded-xl border border-[#C9DEC6] bg-white px-3 text-sm outline-none focus:border-[#084028]/50 focus:ring-2 focus:ring-[#084028]/12"
           />
           <button
             type="submit"
-            className="inline-flex h-11 w-full items-center justify-center rounded-xl bg-[#2D5A27] text-sm font-bold text-white transition hover:bg-[#244820]"
+            className="inline-flex h-11 w-full items-center justify-center rounded-xl bg-[#084028] text-sm font-bold text-white transition hover:bg-[#063321]"
           >
             {subscribed ? "Subscribed ✓" : "Subscribe"}
           </button>

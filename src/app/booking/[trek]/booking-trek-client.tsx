@@ -30,7 +30,7 @@ export function BookingTrekClient({
     <section className="bg-[#F7F8F6] py-8 md:py-12">
       <Container className="max-w-xl">
         <p className="mb-4 text-sm">
-          <Link href={`/treks/${trekSlug}`} className="font-medium text-[#2D5A27] hover:underline">
+          <Link href={`/treks/${trekSlug}`} className="font-medium text-[#084028] hover:underline">
             ← Back to trek
           </Link>
         </p>
