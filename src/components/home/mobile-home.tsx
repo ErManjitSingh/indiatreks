@@ -24,6 +24,11 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, type ComponentType } from "react";
 
+import { FestiveCountdown } from "@/components/festive/countdown";
+import { Fireworks } from "@/components/festive/fireworks";
+import { Snowfall } from "@/components/festive/snowfall";
+import { HolidayDepartures } from "@/components/home/holiday-departures";
+import { festiveYear, isFestive } from "@/config/season";
 import { budgetLabelToPriceRange } from "@/lib/trek-filters";
 import { getDestinationShowcaseHref } from "@/lib/destination-links";
 import { BLUR_DATA_URL } from "@/constants/media";
@@ -96,7 +101,13 @@ export function MobileHome() {
     <div className="bg-[#f5f6f4]">
       <MobileHero />
       <MobileSearchCard />
+      {isFestive ? <FestiveCountdown /> : null}
       <MobileServiceRow />
+      {isFestive ? (
+        <div className="mt-6">
+          <HolidayDepartures />
+        </div>
+      ) : null}
       <HomeTrekCollections variant="mobile" />
       <MobileDestinations />
       <MobileWhyStats />
@@ -120,26 +131,45 @@ function MobileHero() {
       />
       <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(8,12,20,0.35)_0%,rgba(8,12,20,0.25)_40%,rgba(8,12,20,0.82)_100%)]" />
 
-      <div className="relative z-[1] flex min-h-[58svh] flex-col justify-end px-4 pt-20 pb-24">
-        <p className="text-[10px] font-bold tracking-[0.2em] text-lime uppercase">
-          Explore India&apos;s Most Incredible Treks
-        </p>
-        <h1 className="mt-2 font-heading text-[2.75rem] leading-[1] font-extrabold tracking-tight text-white uppercase">
-          <span className="block text-white">Explore India&apos;s</span>
-          <span className="mt-1 block font-brush text-[3.5rem] font-bold normal-case leading-[0.9] text-lime">
-            Wild Side
-          </span>
-        </h1>
-        <p className="mt-3 max-w-[20rem] text-[13px] leading-relaxed text-white/80">
-          Curated Himalayan treks with expert local guides &amp; unforgettable mountain experiences.
-        </p>
+      {isFestive ? <Fireworks /> : null}
+      {isFestive ? <Snowfall /> : null}
+
+      <div className="relative z-[3] flex min-h-[58svh] flex-col justify-end px-4 pt-20 pb-24">
+        {isFestive ? (
+          <>
+            <h1 className="font-heading text-[2.35rem] leading-[1.05] font-extrabold tracking-tight text-white">
+              Merry Christmas
+              <span className="mt-1 block font-brush text-[2.5rem] leading-[1.05] font-bold text-[#F2B84B]">
+                &amp; Happy New Year {festiveYear}
+              </span>
+            </h1>
+            <p className="mt-3 max-w-[20rem] text-[13px] leading-relaxed text-white/90">
+              Spend the holidays on a snow trail. Winter treks in the Himalayas with expert local guides.
+            </p>
+          </>
+        ) : (
+          <>
+            <p className="text-[10px] font-bold tracking-[0.2em] text-lime uppercase">
+              Explore India&apos;s Most Incredible Treks
+            </p>
+            <h1 className="mt-2 font-heading text-[2.75rem] leading-[1] font-extrabold tracking-tight text-white uppercase">
+              <span className="block text-white">Explore India&apos;s</span>
+              <span className="mt-1 block font-brush text-[3.5rem] font-bold normal-case leading-[0.9] text-lime">
+                Wild Side
+              </span>
+            </h1>
+            <p className="mt-3 max-w-[20rem] text-[13px] leading-relaxed text-white/80">
+              Curated Himalayan treks with expert local guides &amp; unforgettable mountain experiences.
+            </p>
+          </>
+        )}
 
         <div className="mt-5 flex flex-wrap items-center gap-3">
           <Link
-            href="/treks"
+            href={isFestive ? "#holiday-departures" : "/treks"}
             className="inline-flex items-center gap-1.5 rounded-full border border-[#063321] bg-[#084028] px-5 py-2.5 text-xs font-bold !text-white"
           >
-            Explore Treks
+            {isFestive ? "See holiday departures" : "Explore Treks"}
             <ArrowRight className="h-3.5 w-3.5" aria-hidden />
           </Link>
           <button type="button" className="inline-flex items-center gap-2.5">

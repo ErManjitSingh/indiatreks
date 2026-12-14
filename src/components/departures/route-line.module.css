@@ -1,0 +1,23 @@
+.road {
+  position: absolute;
+  top: 6px;
+  left: 2.125rem;
+  right: 2.125rem;
+  border-top: 2px dashed rgb(242 184 75 / 0.75);
+  animation: draw 1.6s ease-out both;
+}
+
+@keyframes draw {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .road {
+    animation: none;
+  }
+}

@@ -2,6 +2,7 @@ import { Headphones, Mail, Phone } from "lucide-react";
 import Link from "next/link";
 
 import { Container } from "@/components/ui/container";
+import { festiveGreeting, isFestive } from "@/config/season";
 import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/utils";
 
@@ -20,7 +21,9 @@ export function TopBar({ className, variant = "default" }: TopBarProps) {
       >
         <Container className="flex h-10 items-center justify-between gap-4 text-[12px] font-medium">
           <p className="truncate text-white/90">
-            Explore India&apos;s Most Incredible Treks with Expert Local Guides.
+            {isFestive
+              ? `${festiveGreeting} from all of us.`
+              : "Explore India's Most Incredible Treks with Expert Local Guides."}
           </p>
           <ul className="flex shrink-0 items-center gap-4 lg:gap-5">
             <li className="inline-flex items-center gap-1.5">
@@ -54,7 +57,7 @@ export function TopBar({ className, variant = "default" }: TopBarProps) {
   return (
     <div className={cn("hidden border-b border-border bg-card/80 text-sm md:block", className)}>
       <Container className="flex h-10 items-center justify-between">
-        <p className="text-muted-foreground">{siteConfig.tagline}</p>
+        <p className="text-muted-foreground">{isFestive ? festiveGreeting : siteConfig.tagline}</p>
         <Link
           href={`tel:${siteConfig.phone.replace(/\s/g, "")}`}
           className="inline-flex items-center gap-2 text-foreground transition hover:text-primary"

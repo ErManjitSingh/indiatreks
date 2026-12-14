@@ -36,6 +36,7 @@ import { cn } from "@/lib/utils";
 const nav = [
   { href: "/admin", label: "Overview", icon: LayoutDashboard, exact: true },
   { href: "/admin/treks", label: "Treks", icon: Mountain },
+  { href: "/admin/holiday-bookings", label: "Holiday Bookings", icon: BookOpen },
   { href: "/admin/destinations", label: "Destinations", icon: MapPin },
   { href: "/admin/blogs", label: "Blogs", icon: Newspaper },
   { href: "/admin/seo-center", label: "SEO Center", icon: Radar },

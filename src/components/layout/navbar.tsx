@@ -6,8 +6,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
+import { FestiveGarland } from "@/components/festive/festive-garland";
+import { SantaHat } from "@/components/festive/santa-hat";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
+import { isFestive } from "@/config/season";
 import { siteConfig } from "@/config/site";
 import { useHasHydrated } from "@/hooks/use-has-hydrated";
 import { useUiStore, useWishlistStore } from "@/lib/store";
@@ -68,7 +71,7 @@ export function Navbar({ overlayHero = false, sticky = true }: NavbarProps) {
 
         <Link
           href={siteConfig.parentUrl}
-          className="flex min-w-0 flex-1 items-center"
+          className="relative flex min-w-0 flex-1 items-center"
           aria-label={`${siteConfig.name} home`}
         >
           <Image
@@ -79,6 +82,7 @@ export function Navbar({ overlayHero = false, sticky = true }: NavbarProps) {
             className="h-9 w-auto max-w-[170px] object-contain"
             priority
           />
+          {isFestive ? <SantaHat /> : null}
         </Link>
 
         <div className="flex shrink-0 items-center">
@@ -118,7 +122,7 @@ export function Navbar({ overlayHero = false, sticky = true }: NavbarProps) {
       <Container className="hidden h-16 items-center justify-between gap-2 lg:h-[4.25rem] md:flex">
         <Link
           href={siteConfig.parentUrl}
-          className="inline-flex min-w-0 items-center"
+          className="relative inline-flex min-w-0 items-center"
           aria-label={`${siteConfig.name} home`}
         >
           <Image
@@ -132,6 +136,7 @@ export function Navbar({ overlayHero = false, sticky = true }: NavbarProps) {
             )}
             priority
           />
+          {isFestive ? <SantaHat /> : null}
         </Link>
 
         <div className="hidden min-w-0 flex-1 justify-center md:flex">
@@ -193,6 +198,7 @@ export function Navbar({ overlayHero = false, sticky = true }: NavbarProps) {
       </Container>
 
       {mobileMenuOpen ? <MobileNavigation dark={false} /> : null}
+      {isFestive && !mobileMenuOpen ? <FestiveGarland /> : null}
     </header>
   );
 }

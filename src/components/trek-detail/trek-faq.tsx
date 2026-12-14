@@ -21,7 +21,7 @@ export function TrekFaq({ trek }: { trek: TrekDetail }) {
         className="mt-4 rounded-2xl border border-border bg-card px-5 shadow-sm md:px-8"
       >
         {trek.faqs.map((faq) => (
-          <AccordionItem key={faq.id} value={faq.id}>
+          <AccordionItem key={faq.id ?? faq.question} value={faq.id ?? faq.question}>
             <AccordionTrigger className="text-left text-base">{faq.question}</AccordionTrigger>
             <AccordionContent className="text-[15px] leading-relaxed text-muted-foreground">
               {faq.answer}

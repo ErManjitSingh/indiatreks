@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { Container } from "@/components/ui/container";
+import { festiveGreeting, isFestive } from "@/config/season";
 import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/utils";
 
@@ -11,8 +12,10 @@ interface AnnouncementBarProps {
 }
 
 export function AnnouncementBar({
-  message = "Early bird Himalayan departures open — plan your next trek with expert guides.",
-  href = "/treks",
+  message = isFestive
+    ? `${festiveGreeting}. Plan your holiday trek with our local guides.`
+    : "Early bird Himalayan departures open — plan your next trek with expert guides.",
+  href = isFestive ? "/#holiday-departures" : "/treks",
   className,
 }: AnnouncementBarProps) {
   return (

@@ -1,8 +1,11 @@
 import dynamic from "next/dynamic";
 import { Suspense } from "react";
 
+import { FestiveCountdown } from "@/components/festive/countdown";
 import { ExpertStatsBar } from "@/components/home/expert-stats-bar";
 import { HeroSection } from "@/components/home/hero-section";
+import { HolidayDepartures } from "@/components/home/holiday-departures";
+import { isFestive } from "@/config/season";
 import { TrustSection } from "@/components/home/trust-section";
 
 const HeroSearch = dynamic(
@@ -44,7 +47,9 @@ export function DesktopHome() {
       >
         <HeroSearch />
       </Suspense>
+      {isFestive ? <FestiveCountdown /> : null}
       <TrustSection />
+      {isFestive ? <HolidayDepartures /> : null}
       <Suspense
         fallback={<div className="mx-auto h-96 max-w-6xl animate-pulse rounded-2xl bg-muted" />}
       >

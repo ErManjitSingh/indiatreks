@@ -10,11 +10,6 @@ const ExitIntentPopup = dynamic(
   () => import("@/components/conversion/exit-intent-popup").then((m) => m.ExitIntentPopup),
   { ssr: false },
 );
-const RecentBookingsToast = dynamic(
-  () =>
-    import("@/components/conversion/recent-bookings-toast").then((m) => m.RecentBookingsToast),
-  { ssr: false },
-);
 const StickyContactBar = dynamic(
   () => import("@/components/conversion/sticky-contact-bar").then((m) => m.StickyContactBar),
   { ssr: false },
@@ -25,7 +20,6 @@ export function ConversionLayer() {
     <>
       <CallbackWidget />
       <ExitIntentPopup />
-      <RecentBookingsToast />
       <StickyContactBar />
     </>
   );

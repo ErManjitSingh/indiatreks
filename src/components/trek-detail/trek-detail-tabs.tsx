@@ -122,8 +122,9 @@ export function TrekDetailTabs({
         const visible = entries
           .filter((entry) => entry.isIntersecting)
           .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        const id =
-          (visible?.target as HTMLElement).dataset.trekSection || visible?.target.id;
+        // Nothing is in the reading band between sections: keep the current tab.
+        if (!visible) return;
+        const id = (visible.target as HTMLElement).dataset.trekSection || visible.target.id;
         if (id) setActive(id);
       },
       { rootMargin: "-25% 0px -55% 0px", threshold: [0.15, 0.4] },

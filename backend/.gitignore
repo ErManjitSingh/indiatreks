@@ -1,6 +1,7 @@
 node_modules/
 dist/
 uploads/*
+private-uploads/
 !uploads/.gitkeep
 logs/*
 !logs/.gitkeep

@@ -24,6 +24,7 @@ import notificationsRoutes from "./notifications.routes";
 import searchRoutes from "./search.routes";
 import contentRoutes from "./content.routes";
 import healthRoutes from "./health.routes";
+import holidayBookingsRoutes from "./holidayBookings.routes";
 
 const router = Router();
 
@@ -51,5 +52,6 @@ router.use("/analytics", analyticsRoutes);
 router.use("/settings", settingsRoutes);
 router.use("/notifications", notificationsRoutes);
 router.use("/search", searchRoutes);
+router.use("/holiday-bookings", holidayBookingsRoutes);
 
 export default router;

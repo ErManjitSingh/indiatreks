@@ -2,8 +2,11 @@ import { ArrowRight, Mountain, Play, ShieldCheck, Star, Users } from "lucide-rea
 import Image from "next/image";
 import Link from "next/link";
 
+import { Fireworks } from "@/components/festive/fireworks";
+import { Snowfall } from "@/components/festive/snowfall";
 import { MountainSilhouettes } from "@/components/home/mountain-silhouettes";
 import { Container } from "@/components/ui/container";
+import { festiveYear, isFestive } from "@/config/season";
 import { BLUR_DATA_URL } from "@/constants/media";
 
 /** Desktop home hero — alpine ridge atmosphere matching the mockup */
@@ -33,38 +36,62 @@ export function HeroSection() {
         />
         <div className="absolute inset-0 bg-[linear-gradient(105deg,rgba(8,12,20,0.78)_0%,rgba(8,12,20,0.4)_48%,rgba(8,12,20,0.22)_100%)]" />
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(8,12,20,0.15)_0%,transparent_42%,rgba(8,12,20,0.72)_100%)]" />
+        {isFestive ? <div className="absolute inset-0 bg-[#0f2244]/45" /> : null}
       </div>
 
-      <div className="hidden md:block">
-        <MountainSilhouettes />
-      </div>
+      {isFestive ? (
+        <>
+          <Fireworks />
+          <Snowfall />
+        </>
+      ) : (
+        <div className="hidden md:block">
+          <MountainSilhouettes />
+        </div>
+      )}
 
       <Container className="relative z-[3] flex min-h-[min(72vh,560px)] flex-col justify-end pt-16 pb-16 md:min-h-[min(78vh,700px)] md:justify-center md:pt-14 md:pb-36 lg:min-h-[min(84vh,780px)] lg:pb-44">
         <div className="grid items-center gap-5 lg:grid-cols-[minmax(0,1.25fr)_minmax(220px,0.48fr)] lg:gap-10">
           <div className="max-w-2xl">
-            <p className="inline-flex items-center gap-1.5 rounded-full bg-[#084028] px-3.5 py-1.5 text-[10px] font-bold tracking-[0.16em] text-white uppercase shadow-[0_4px_14px_rgba(0,0,0,0.25)]">
-              <Mountain className="h-3.5 w-3.5 text-[#C5E063]" aria-hidden />
-              Premium Himalayan Adventures
-            </p>
+            {isFestive ? (
+              <>
+                <p className="font-heading text-[clamp(2rem,5.2vw,4.5rem)] leading-[1.05] font-extrabold tracking-[-0.03em] text-white">
+                  Merry Christmas
+                  <span className="mt-1 block font-brush text-[clamp(2.4rem,5.6vw,5rem)] leading-[1.05] font-bold tracking-normal text-[#F2B84B]">
+                    &amp; Happy New Year {festiveYear}
+                  </span>
+                </p>
+                <p className="mt-4 max-w-md text-sm leading-relaxed text-white/90 lg:text-[15px]">
+                  Spend the holidays on a snow trail. Winter treks in the Himalayas with expert local guides.
+                </p>
+              </>
+            ) : (
+              <>
+                <p className="inline-flex items-center gap-1.5 rounded-full bg-[#084028] px-3.5 py-1.5 text-[10px] font-bold tracking-[0.16em] text-white uppercase shadow-[0_4px_14px_rgba(0,0,0,0.25)]">
+                  <Mountain className="h-3.5 w-3.5 text-[#C5E063]" aria-hidden />
+                  Premium Himalayan Adventures
+                </p>
 
-            <p className="mt-4 font-heading text-[clamp(1.85rem,7vw,4.25rem)] font-extrabold leading-[1.02] tracking-[-0.03em] uppercase md:mt-5">
-              <span className="text-white">Explore India&apos;s</span>
-              <span className="mt-0.5 block font-brush text-[clamp(2.4rem,9vw,5.5rem)] font-bold normal-case leading-[0.92] tracking-normal text-[#B8E04A]">
-                Wild Side
-              </span>
-            </p>
+                <p className="mt-4 font-heading text-[clamp(1.85rem,7vw,4.25rem)] font-extrabold leading-[1.02] tracking-[-0.03em] uppercase md:mt-5">
+                  <span className="text-white">Explore India&apos;s</span>
+                  <span className="mt-0.5 block font-brush text-[clamp(2.4rem,9vw,5.5rem)] font-bold normal-case leading-[0.92] tracking-normal text-[#B8E04A]">
+                    Wild Side
+                  </span>
+                </p>
 
-            <p className="mt-3 max-w-md text-[13px] leading-relaxed text-white/85 md:mt-4 md:text-sm lg:text-[15px]">
-              Curated Himalayan treks with expert local guides &amp; unforgettable mountain
-              experiences.
-            </p>
+                <p className="mt-3 max-w-md text-[13px] leading-relaxed text-white/85 md:mt-4 md:text-sm lg:text-[15px]">
+                  Curated Himalayan treks with expert local guides &amp; unforgettable mountain
+                  experiences.
+                </p>
+              </>
+            )}
 
             <div className="mt-5 flex flex-wrap items-center gap-3 md:mt-7 md:gap-4">
               <Link
-                href="/treks"
+                href={isFestive ? "#holiday-departures" : "/treks"}
                 className="inline-flex items-center gap-1.5 rounded-xl border border-[#063321] bg-[#084028] px-5 py-2.5 text-xs font-bold !text-white shadow-[0_8px_20px_rgba(45,90,39,0.35)] transition hover:bg-[#063321] md:px-6 md:py-3 md:text-sm"
               >
-                Explore Treks
+                {isFestive ? "See holiday departures" : "Explore Treks"}
                 <ArrowRight className="h-3.5 w-3.5 md:h-4 md:w-4" aria-hidden />
               </Link>
 

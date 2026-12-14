@@ -1,0 +1,306 @@
+/*
+ * Christmas + New Year theme.
+ * Applies only while the site shell renders [data-festive], so admin stays unchanged.
+ */
+:root:has([data-festive]) {
+  --fest-night: #0f2244;
+  --fest-pine: #14452f;
+  --fest-holly: #a81e2b;
+  --fest-holly-deep: #86141f;
+  --fest-gold: #f2b84b;
+  --fest-snow: #f4f8fc;
+
+  --color-primary: var(--fest-holly);
+  --color-secondary: var(--fest-pine);
+  --color-accent: var(--fest-gold);
+  --color-ring: var(--fest-holly);
+  --color-dark: var(--fest-night);
+  --color-background: var(--fest-snow);
+  --color-muted: #eaf1f8;
+  --color-border: #dde6f0;
+  --color-input: #dde6f0;
+  --gradient-forest: linear-gradient(135deg, #0f2244 0%, #14452f 100%);
+  --gradient-accent: linear-gradient(135deg, #a81e2b 0%, #86141f 100%);
+}
+
+/* The components hard-code the brand greens, so remap those classes. */
+:root:has([data-festive]) .bg-\[\#084028\],
+:root:has([data-festive]) .bg-\[\#084028\]\/90 {
+  background-color: var(--fest-holly);
+}
+
+:root:has([data-festive]) .border-\[\#084028\],
+:root:has([data-festive]) .border-\[\#063321\],
+:root:has([data-festive]) .border-l-\[\#084028\] {
+  border-color: var(--fest-holly);
+}
+
+:root:has([data-festive]) .hover\:bg-\[\#063321\]:hover {
+  background-color: var(--fest-holly-deep);
+}
+
+:root:has([data-festive]) .text-\[\#084028\],
+:root:has([data-festive]) .text-\[\#388030\] {
+  color: var(--fest-pine);
+}
+
+:root:has([data-festive]) .accent-\[\#084028\] {
+  accent-color: var(--fest-holly);
+}
+
+:root:has([data-festive]) .bg-\[\#1B3A2A\],
+:root:has([data-festive]) .bg-\[\#1B3022\] {
+  background-color: var(--fest-night);
+}
+
+:root:has([data-festive]) .text-\[\#C5E063\],
+:root:has([data-festive]) .text-\[\#B8E04A\],
+:root:has([data-festive]) .text-\[\#A8D06C\] {
+  color: var(--fest-gold);
+}
+
+:root:has([data-festive]) .hover\:text-\[\#A8D06C\]:hover {
+  color: var(--fest-gold);
+}
+
+/* Lights under the header */
+.festive-garland {
+  position: absolute;
+  inset-inline: 0;
+  top: 100%;
+  height: 34px;
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27160%27%20height%3D%2734%27%3E%3Cpath%20d%3D%27M0%202Q80%2026%20160%202%27%20fill%3D%27none%27%20stroke%3D%27%2314452F%27%20stroke-width%3D%271.6%27/%3E%3C/svg%3E") repeat-x;
+}
+
+.festive-garland::before,
+.festive-garland::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27160%27%20height%3D%2734%27%3E%3Ccircle%20cx%3D%2720%27%20cy%3D%2717.5%27%20r%3D%279%27%20fill%3D%27%23F2B84B%27%20opacity%3D%27.28%27/%3E%3Cellipse%20cx%3D%2720%27%20cy%3D%2717.5%27%20rx%3D%274%27%20ry%3D%275.6%27%20fill%3D%27%23F2B84B%27/%3E%3Crect%20x%3D%2717.5%27%20y%3D%279.5%27%20width%3D%275%27%20height%3D%273.6%27%20fill%3D%27%2314452F%27/%3E%3Ccircle%20cx%3D%27100%27%20cy%3D%2723%27%20r%3D%279%27%20fill%3D%27%237FD1AE%27%20opacity%3D%27.28%27/%3E%3Cellipse%20cx%3D%27100%27%20cy%3D%2723%27%20rx%3D%274%27%20ry%3D%275.6%27%20fill%3D%27%237FD1AE%27/%3E%3Crect%20x%3D%2797.5%27%20y%3D%2715%27%20width%3D%275%27%20height%3D%273.6%27%20fill%3D%27%2314452F%27/%3E%3C/svg%3E") repeat-x;
+  animation: festive-twinkle 2.4s ease-in-out infinite alternate;
+}
+
+.festive-garland::after {
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27160%27%20height%3D%2734%27%3E%3Ccircle%20cx%3D%2760%27%20cy%3D%2723%27%20r%3D%279%27%20fill%3D%27%23E5484D%27%20opacity%3D%27.28%27/%3E%3Cellipse%20cx%3D%2760%27%20cy%3D%2723%27%20rx%3D%274%27%20ry%3D%275.6%27%20fill%3D%27%23E5484D%27/%3E%3Crect%20x%3D%2757.5%27%20y%3D%2715%27%20width%3D%275%27%20height%3D%273.6%27%20fill%3D%27%2314452F%27/%3E%3Ccircle%20cx%3D%27140%27%20cy%3D%2717.5%27%20r%3D%279%27%20fill%3D%27%237BB8FF%27%20opacity%3D%27.28%27/%3E%3Cellipse%20cx%3D%27140%27%20cy%3D%2717.5%27%20rx%3D%274%27%20ry%3D%275.6%27%20fill%3D%27%237BB8FF%27/%3E%3Crect%20x%3D%27137.5%27%20y%3D%279.5%27%20width%3D%275%27%20height%3D%273.6%27%20fill%3D%27%2314452F%27/%3E%3C/svg%3E");
+  animation-delay: -2.4s;
+}
+
+@keyframes festive-twinkle {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.45;
+  }
+}
+
+/* Hero snow */
+.festive-snow {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+  container-type: size;
+}
+
+.festive-snow span {
+  position: absolute;
+  top: -8px;
+  border-radius: 9999px;
+  background: #fff;
+  animation: festive-fall linear infinite;
+}
+
+@keyframes festive-fall {
+  to {
+    transform: translate(var(--drift), calc(100cqh + 16px));
+  }
+}
+
+.festive-drift {
+  position: absolute;
+  inset-inline: 0;
+  bottom: -1px;
+  width: 100%;
+  height: 46px;
+  fill: #f4f8fc;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .festive-snow span {
+    display: none;
+  }
+
+  .festive-garland::before,
+  .festive-garland::after {
+    animation: none;
+  }
+}
+
+/* Put the lights away once the page scrolls, so they never cover content. */
+@supports (animation-timeline: scroll()) {
+  .festive-garland {
+    animation: festive-stow linear both;
+    animation-timeline: scroll();
+    animation-range: 40px 200px;
+  }
+}
+
+@keyframes festive-stow {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+/* Snow over the whole site */
+.festive-site-snow {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  overflow: hidden;
+  pointer-events: none;
+  container-type: size;
+}
+
+.festive-site-snow span {
+  position: absolute;
+  top: -20px;
+  line-height: 1;
+  color: #8fbbe6;
+  opacity: 0.65;
+  animation: festive-fall linear infinite;
+}
+
+/* New Year fireworks */
+.festive-fireworks {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.festive-fireworks svg {
+  position: absolute;
+  aspect-ratio: 1;
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  opacity: 0;
+  animation: festive-burst 3.4s ease-out infinite;
+}
+
+@keyframes festive-burst {
+  0% {
+    transform: scale(0.1);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  70% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1.12);
+    opacity: 0;
+  }
+}
+
+/* Candy-cane frame */
+.festive-candy {
+  background-image: repeating-linear-gradient(45deg, #fff 0 8px, #c9202f 8px 16px);
+  box-shadow: 0 14px 30px -18px rgb(15 34 68 / 0.6);
+}
+
+/* Closing winter scene */
+.festive-scene {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  container-type: inline-size;
+  padding-top: 7.5rem;
+  background: linear-gradient(180deg, #081633 0%, #0f2244 55%, #25487c 100%);
+  text-align: center;
+  color: #fff;
+}
+
+.festive-scene-wish {
+  position: relative;
+  z-index: 2;
+  padding-inline: 1rem;
+  line-height: 1.25;
+}
+
+.festive-scene-wish span {
+  display: block;
+  font-size: clamp(2.25rem, 7cqw, 4.5rem);
+  color: #f2b84b;
+}
+
+.festive-scene-wish span + span {
+  font-size: clamp(1.4rem, 3.6cqw, 2.4rem);
+  color: #fff;
+}
+
+.festive-ground {
+  display: block;
+  width: 100%;
+  height: clamp(220px, 24cqw, 340px);
+}
+
+.festive-sleigh {
+  position: absolute;
+  top: 1.25rem;
+  left: 0;
+  z-index: 2;
+  width: clamp(150px, 20cqw, 270px);
+  translate: -110% 0;
+  animation: festive-fly 18s linear infinite;
+}
+
+@keyframes festive-fly {
+  0% {
+    translate: -110% 14px;
+  }
+  50% {
+    translate: 50cqw -8px;
+  }
+  100% {
+    translate: calc(100cqw + 10%) 14px;
+  }
+}
+
+.festive-bauble {
+  animation: festive-twinkle 1.6s ease-in-out infinite alternate;
+}
+
+.festive-bauble:nth-of-type(even) {
+  animation-delay: -1.6s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .festive-site-snow {
+    display: none;
+  }
+
+  .festive-fireworks svg {
+    animation: none;
+    opacity: 0.7;
+  }
+
+  .festive-sleigh {
+    animation: none;
+    translate: 25cqw 0;
+  }
+
+  .festive-bauble {
+    animation: none;
+  }
+}

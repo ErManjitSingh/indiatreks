@@ -41,7 +41,7 @@ export function PopularSearches({ items = [] }: { items?: PopularSearchItem[] })
         <div className="-mx-0 overflow-x-auto px-4 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           <ul className="flex w-max gap-4">
             {items.map((item, index) => (
-              <li key={item.label} className="w-[4.5rem]">
+              <li key={item.href} className="w-[4.5rem]">
                 <Link href={item.href} className="flex flex-col items-center gap-1.5 text-center">
                   <span className="relative block h-14 w-14 overflow-hidden rounded-full ring-2 ring-[#E8ECE6]">
                     <Image
@@ -68,7 +68,7 @@ export function PopularSearches({ items = [] }: { items?: PopularSearchItem[] })
         </span>
         {items.map((item) => (
           <Link
-            key={item.label}
+            key={item.href}
             href={item.href}
             className="rounded-full border border-[#E5E7EB] bg-white px-3.5 py-1.5 text-sm font-medium text-[#111827] shadow-sm transition hover:border-[#084028]/40 hover:text-[#084028]"
           >

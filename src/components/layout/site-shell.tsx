@@ -1,6 +1,8 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import { SiteSnow } from "@/components/festive/site-snow";
+import { WinterScene } from "@/components/festive/winter-scene";
 import { useEffect, useState, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
 
@@ -9,6 +11,7 @@ import { Footer } from "@/components/layout/footer";
 import { MobileBottomNav } from "@/components/layout/mobile-bottom-nav";
 import { Navbar } from "@/components/layout/navbar";
 import { TopBar } from "@/components/layout/top-bar";
+import { isFestive } from "@/config/season";
 import { cn } from "@/lib/utils";
 
 const ScrollProgress = dynamic(
@@ -95,12 +98,16 @@ export function SiteShell({
   const isHome = pathname === "/";
   const isTreksListing = pathname === "/treks";
   const isTrekDetail = /^\/treks\/.+/.test(pathname);
-  const hideGlobalStickyBooking = isHome || isTreksListing || isTrekDetail;
+  // Departure pages have their own book and WhatsApp buttons.
+  const isDeparture = pathname.startsWith("/departures/");
+  const hideGlobalStickyBooking = isHome || isTreksListing || isTrekDetail || isDeparture;
   const idleReady = useIdleReady(2000);
   const chromeReady = useIdleReady(3500);
 
   return (
     <>
+      {isFestive ? <span data-festive hidden /> : null}
+      {isFestive ? <SiteSnow /> : null}
       <a href="#main-content" className="skip-link">
         Skip to main content
       </a>
@@ -128,6 +135,7 @@ export function SiteShell({
         )}
       >
         {children}
+        {isFestive ? <WinterScene /> : null}
       </main>
       <div className="hidden md:block">
         <Footer />
@@ -146,15 +154,17 @@ export function SiteShell({
       ) : null}
       {chromeReady ? (
         <>
-          <div className="hidden md:block">
-            <FloatingWhatsApp
-              label={
-                isHome
-                  ? "Chat with Trek Expert — We’re online!"
-                  : "Chat on WhatsApp - Get Instant Help"
-              }
-            />
-          </div>
+          {!isDeparture ? (
+            <div className="hidden md:block">
+              <FloatingWhatsApp
+                label={
+                  isHome
+                    ? "Chat with Trek Expert — We’re online!"
+                    : "Chat on WhatsApp - Get Instant Help"
+                }
+              />
+            </div>
+          ) : null}
           {showStickyBooking && !hideGlobalStickyBooking ? (
             <div className="hidden md:block">
               <StickyBookingButton />
