@@ -28,10 +28,9 @@ import { FestiveCountdown } from "@/components/festive/countdown";
 import { Fireworks } from "@/components/festive/fireworks";
 import { Snowfall } from "@/components/festive/snowfall";
 import { HolidayDepartures } from "@/components/home/holiday-departures";
+import { DestinationPostcard } from "@/components/home/destination-postcard";
 import { festiveYear, isFestive } from "@/config/season";
 import { budgetLabelToPriceRange } from "@/lib/trek-filters";
-import { getDestinationShowcaseHref } from "@/lib/destination-links";
-import { BLUR_DATA_URL } from "@/constants/media";
 import { useSiteContent } from "@/providers/site-content-provider";
 
 const BlogsSection = dynamic(
@@ -381,72 +380,14 @@ function MobileDestinations() {
         </Link>
       </div>
 
-      <div className="-mx-4 flex gap-3 overflow-x-auto px-4 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      <div className="-mx-4 flex gap-3 overflow-x-auto px-4 pt-1 pb-7 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {destinationShowcases.map((dest) => (
-          <article
-            key={dest.id}
-            className="flex w-[82%] max-w-[300px] shrink-0 flex-col overflow-hidden rounded-[1.25rem] bg-white shadow-[0_10px_28px_rgba(15,23,42,0.08)] ring-1 ring-black/[0.04]"
-          >
-            <div className="relative aspect-[5/3.6] overflow-hidden">
-              <Image
-                src={dest.image}
-                alt={dest.name}
-                fill
-                sizes="300px"
-                quality={75}
-                placeholder="blur"
-                blurDataURL={dest.blurDataURL ?? BLUR_DATA_URL}
-                className="object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
-              <span className="absolute top-3 left-3 rounded-md bg-[#084028] px-2 py-1 text-[9px] font-extrabold tracking-[0.06em] text-white uppercase shadow-sm">
-                {dest.badge}
-              </span>
-              <div className="absolute inset-x-0 bottom-0 p-3">
-                <h3 className="font-heading text-[17px] font-extrabold tracking-tight text-white">
-                  {dest.name}
-                </h3>
-              </div>
-            </div>
-
-            <div className="flex flex-1 flex-col gap-3 p-3.5">
-              <p className="line-clamp-2 text-[12px] leading-relaxed text-[#6b7668]">
-                {dest.description}
-              </p>
-
-              <div className="grid grid-cols-3 gap-2 rounded-xl bg-[#f4f6f2] px-2.5 py-2.5">
-                <DestMeta icon={Mountain} label={dest.trekCountLabel} />
-                <DestMeta icon={MapPin} label={dest.destinationCountLabel} />
-                <DestMeta icon={CalendarDays} label={dest.bestTime} />
-              </div>
-
-              <Link
-                href={getDestinationShowcaseHref(dest.slug, dest.name)}
-                className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-[#d0d5cc] bg-white py-2.5 text-[12px] font-bold text-[#1A1A1A]"
-              >
-                Explore Region
-                <ArrowRight className="h-3.5 w-3.5" aria-hidden />
-              </Link>
-            </div>
-          </article>
+          <div key={dest.id} className="w-[76%] max-w-[280px] shrink-0">
+            <DestinationPostcard dest={dest} />
+          </div>
         ))}
       </div>
     </section>
-  );
-}
-
-function DestMeta({
-  icon: Icon,
-  label,
-}: {
-  icon: LucideIcon;
-  label: string;
-}) {
-  return (
-    <div className="min-w-0 text-center">
-      <Icon className="mx-auto mb-1 h-3.5 w-3.5 text-[#388030]" strokeWidth={1.8} aria-hidden />
-      <p className="truncate text-[9px] font-semibold leading-tight text-[#4d5a50]">{label}</p>
-    </div>
   );
 }
 

@@ -1,36 +1,17 @@
 "use client";
 
-import {
-  ArrowRight,
-  CalendarDays,
-  ChevronLeft,
-  ChevronRight,
-  MapPin,
-  Mountain,
-  Trees,
-  Waves,
-} from "lucide-react";
+import { ChevronLeft, ChevronRight, Mountain } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useState, type ReactNode } from "react";
 import useEmblaCarousel from "embla-carousel-react";
 
+import { DestinationPostcard } from "@/components/home/destination-postcard";
 import { Container } from "@/components/ui/container";
 import { trekImages } from "@/constants/trek-images";
-import { BLUR_DATA_URL } from "@/constants/media";
-import { destinationShowcases as staticShowcases, type DestinationShowcase } from "@/data/homepage";
-import { getDestinationShowcaseHref } from "@/lib/destination-links";
+import { destinationShowcases as staticShowcases } from "@/data/homepage";
 import { useSiteContent } from "@/providers/site-content-provider";
 import { cn } from "@/lib/utils";
-
-function RegionIcon({ type }: { type: DestinationShowcase["icon"] }) {
-  const cls = "h-3.5 w-3.5 text-[#1B3022]";
-  if (type === "temple") return <Mountain className={cls} aria-hidden />;
-  if (type === "lake") return <Waves className={cls} aria-hidden />;
-  if (type === "desert") return <Mountain className={cls} aria-hidden />;
-  if (type === "pine") return <Trees className={cls} aria-hidden />;
-  return <Mountain className={cls} aria-hidden />;
-}
 
 export function DestinationsSection() {
   const { destinationShowcases } = useSiteContent();
@@ -111,16 +92,25 @@ export function DestinationsSection() {
           </div>
         </div>
 
-        <div className="overflow-hidden" ref={emblaRef}>
+        <div className="overflow-hidden py-4" ref={emblaRef}>
           <div className="flex touch-pan-y">
             {showcases.map((dest, index) => {
               const isActive = index === selected;
               return (
                 <div
                   key={dest.id}
-                  className="min-w-0 shrink-0 grow-0 basis-[85%] px-2 sm:basis-[48%] md:basis-[38%] lg:basis-[28%] xl:basis-[22%]"
+                  className="min-w-0 shrink-0 grow-0 basis-[80%] px-3 sm:basis-[48%] md:basis-[38%] lg:basis-[28%] xl:basis-[22%]"
                 >
-                  <DestinationCard dest={dest} featured={isActive} />
+                  <DestinationPostcard
+                    dest={dest}
+                    className={
+                      isActive
+                        ? "-translate-y-1.5 ring-2 ring-[#f2b84b]"
+                        : index % 2
+                          ? "rotate-[1.5deg] hover:rotate-0"
+                          : "-rotate-[1.5deg] hover:rotate-0"
+                    }
+                  />
                 </div>
               );
             })}
@@ -130,78 +120,6 @@ export function DestinationsSection() {
         <DestinationHelpBanner />
       </Container>
     </section>
-  );
-}
-
-function DestinationCard({
-  dest,
-  featured,
-}: {
-  dest: DestinationShowcase;
-  featured?: boolean;
-}) {
-  const href = getDestinationShowcaseHref(dest.slug, dest.name);
-
-  return (
-    <Link
-      href={href}
-      className={cn(
-        "group flex h-full flex-col overflow-hidden rounded-2xl bg-[#1a1a1a] transition duration-300",
-        featured
-          ? "scale-[1.02] shadow-[0_18px_50px_rgba(27,48,34,0.28)] ring-2 ring-[#7cb342]/50"
-          : "shadow-[0_10px_28px_rgba(0,0,0,0.12)] ring-1 ring-black/10",
-      )}
-    >
-      <div className="relative aspect-[4/3.2] overflow-hidden">
-        <Image
-          src={dest.image}
-          alt={dest.name}
-          fill
-          sizes="(max-width: 768px) 85vw, 280px"
-          placeholder="blur"
-          blurDataURL={dest.blurDataURL ?? BLUR_DATA_URL}
-          quality={75}
-          className="object-cover"
-        />
-        <span className="absolute top-3 right-3 z-[1] inline-flex h-8 w-8 items-center justify-center rounded-full bg-white shadow-sm">
-          <RegionIcon type={dest.icon} />
-        </span>
-        <span className="absolute bottom-3 left-3 z-[1] rounded-full bg-[#3d6b2f] px-2.5 py-1 text-[9px] font-extrabold tracking-[0.06em] text-white uppercase">
-          {dest.badge}
-        </span>
-      </div>
-
-      <div className="flex flex-1 flex-col gap-3 p-4">
-        <div>
-          <h3 className="font-display text-xl font-semibold tracking-tight text-white">
-            {dest.name}
-          </h3>
-          <p className="mt-1.5 text-[12px] leading-relaxed text-white/65">
-            {dest.description}
-          </p>
-        </div>
-
-        <div className="mt-auto grid grid-cols-3 gap-2 border-t border-white/10 pt-3">
-          <Meta icon={<Mountain className="h-3 w-3" />} label={dest.trekCountLabel} />
-          <Meta icon={<MapPin className="h-3 w-3" />} label={dest.destinationCountLabel} />
-          <Meta icon={<CalendarDays className="h-3 w-3" />} label={dest.bestTime} />
-        </div>
-
-        <span className="inline-flex items-center gap-1.5 pt-1 text-[13px] font-semibold text-[#C5E063] transition group-hover:text-lime">
-          Explore Region
-          <ArrowRight className="h-3.5 w-3.5" aria-hidden />
-        </span>
-      </div>
-    </Link>
-  );
-}
-
-function Meta({ icon, label }: { icon: ReactNode; label: string }) {
-  return (
-    <div className="min-w-0">
-      <span className="mb-1 inline-flex text-white/55">{icon}</span>
-      <p className="truncate text-[10px] leading-snug text-white/70">{label}</p>
-    </div>
   );
 }
 
