@@ -1,11 +1,9 @@
 "use client";
 
-import { ArrowRight, Clock3, MapPin } from "lucide-react";
-import Image from "next/image";
-import Link from "next/link";
-import { useState } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
-import { WhatsAppIcon } from "@/components/common/whatsapp-icon";
+import { DepartureCard } from "@/components/departures/departure-card";
 import { Snowfall } from "@/components/festive/snowfall";
 import { Container } from "@/components/ui/container";
 import {
@@ -14,10 +12,7 @@ import {
   leaveDate,
   shortDate,
 } from "@/config/holiday-departures";
-import { festiveYear } from "@/config/season";
-import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/utils";
-import { formatCurrency } from "@/utils";
 
 const states = ["All", "Himachal Pradesh", "Uttarakhand", "Rajasthan"] as const;
 
@@ -26,6 +21,40 @@ export function HolidayDepartures() {
   const [state, setState] = useState<(typeof states)[number]>("All");
   const batch = holidayBatches.find((b) => b.id === batchId) ?? holidayBatches[0];
   const trips = holidayTrips.filter((trip) => state === "All" || trip.state === state);
+
+  const track = useRef<HTMLUListElement>(null);
+  const [slider, setSlider] = useState({ start: true, end: false, size: 1, offset: 0 });
+
+  /** Where the track is, for the arrows and the progress bar. */
+  const measure = useCallback(() => {
+    const el = track.current;
+    if (!el || !el.clientWidth) return;
+    setSlider({
+      start: el.scrollLeft <= 4,
+      end: el.scrollLeft + el.clientWidth >= el.scrollWidth - 4,
+      size: el.clientWidth / el.scrollWidth,
+      offset: el.scrollLeft / el.scrollWidth,
+    });
+  }, []);
+
+  // A new filter starts the slider from the first trip.
+  useEffect(() => {
+    track.current?.scrollTo({ left: 0, behavior: "instant" });
+    measure();
+  }, [state, measure]);
+
+  useEffect(() => {
+    const el = track.current;
+    if (!el) return;
+    const observer = new ResizeObserver(measure);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [measure]);
+
+  const slide = (direction: 1 | -1) =>
+    track.current?.scrollBy({ left: direction * (track.current.clientWidth + 24) });
+  const arrow =
+    "absolute top-1/2 z-10 hidden h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-[#f2b84b] text-[#0f2244] shadow-[0_10px_24px_rgba(0,0,0,0.45)] transition hover:bg-[#ffd27a] disabled:pointer-events-none disabled:opacity-0 md:flex";
 
   return (
     <section
@@ -94,97 +123,49 @@ export function HolidayDepartures() {
           </div>
         </div>
 
-        <ul className="-mx-4 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-3 [scrollbar-width:none] md:mx-0 md:mt-12 md:grid md:grid-cols-2 md:gap-5 md:overflow-visible md:px-0 lg:grid-cols-3 xl:grid-cols-4">
-          {trips.map((trip) => {
-            const leaves = shortDate(leaveDate(batch.start));
-            const open = !trip.opensIn;
-            const message = open
-              ? `Hi! I want to know about ${trip.name} (${batch.label} departure, leaving Delhi on the night of ${leaves}).`
-              : `Hi! Please tell me when bookings open for ${trip.name}.`;
-            return (
+        <div className="relative mt-10 md:mt-12">
+          <ul
+            ref={track}
+            onScroll={measure}
+            className="-mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-8 [scrollbar-width:none] motion-safe:scroll-smooth md:mx-0 md:gap-6 md:px-0 [&::-webkit-scrollbar]:hidden"
+          >
+            {trips.map((trip) => (
               <li
                 key={trip.slug}
-                className="flex w-[82%] shrink-0 snap-center flex-col overflow-hidden rounded-3xl bg-white text-[#14201a] shadow-[0_24px_48px_rgba(2,8,23,0.45)] md:w-auto"
+                className="w-[84%] shrink-0 snap-center md:w-[calc((100%-1.5rem)/2)] md:snap-start lg:w-[calc((100%-3rem)/3)] xl:w-[calc((100%-4.5rem)/4)]"
               >
-                <div className="relative aspect-[4/3]">
-                  <Image
-                    src={trip.image}
-                    alt=""
-                    fill
-                    sizes="(max-width: 768px) 82vw, (max-width: 1024px) 50vw, 320px"
-                    className="object-cover"
-                  />
-                  {/* Date tag hanging from the top edge like a tree ornament */}
-                  <div className="absolute top-0 left-4 flex flex-col items-center">
-                    <span aria-hidden className="h-4 w-px bg-[#f2b84b]" />
-                    <span
-                      className={cn(
-                        "flex h-[4.25rem] w-[4.25rem] flex-col items-center justify-center rounded-full border-2 leading-none shadow-lg",
-                        open
-                          ? "border-[#f2b84b] bg-[#a81e2b] text-white"
-                          : "border-white bg-[#f2b84b] text-[#0f2244]",
-                      )}
-                    >
-                      <span className="font-heading text-xl font-extrabold">
-                        {open ? leaves.split(" ")[0] : festiveYear}
-                      </span>
-                      <span className="mt-1 text-[11px] font-semibold">
-                        {open ? leaves.split(" ")[1] : "Season"}
-                      </span>
-                    </span>
-                  </div>
-                </div>
-
-                <div className="flex flex-1 flex-col p-4">
-                  <h3 className="font-heading text-lg leading-snug font-extrabold tracking-tight">
-                    {trip.name}
-                  </h3>
-                  <p className="mt-1.5 text-[13px] leading-relaxed text-[#56655a]">{trip.line}</p>
-
-                  <ul className="mt-3 space-y-1.5 text-xs font-semibold text-[#14452f]">
-                    <li className="flex items-center gap-1.5">
-                      <Clock3 className="h-3.5 w-3.5" aria-hidden />
-                      {trip.nights}N/{trip.days}D, {open ? `leaves Delhi ${leaves} night` : `opens ${trip.opensIn}`}
-                    </li>
-                    <li className="flex items-center gap-1.5">
-                      <MapPin className="h-3.5 w-3.5" aria-hidden />
-                      {trip.state}
-                    </li>
-                  </ul>
-
-                  <div className="mt-auto pt-4">
-                    <p className="text-[11px] text-[#56655a]">Starting from</p>
-                    <p className="flex items-baseline gap-1.5">
-                      <span className="font-heading text-2xl font-extrabold text-[#a81e2b]">
-                        {formatCurrency(trip.prices.quad)}
-                      </span>
-                      <span className="text-[11px] text-[#56655a]">per person, quad sharing</span>
-                    </p>
-                    <div className="mt-3 flex gap-2">
-                      <Link
-                        href={`/departures/${trip.slug}${open ? `?batch=${batch.id}` : ""}`}
-                        aria-label={`View details of ${trip.name}`}
-                        className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#a81e2b] px-4 py-3 text-sm font-bold !text-white transition hover:bg-[#86141f]"
-                      >
-                        View details
-                        <ArrowRight className="h-4 w-4" aria-hidden />
-                      </Link>
-                      <a
-                        href={`https://wa.me/${siteConfig.whatsapp}?text=${encodeURIComponent(message)}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`Ask about ${trip.name} on WhatsApp`}
-                        className="flex w-12 shrink-0 items-center justify-center rounded-xl bg-[#25d366] text-white transition hover:bg-[#1da851]"
-                      >
-                        <WhatsAppIcon className="h-6 w-6" />
-                      </a>
-                    </div>
-                  </div>
-                </div>
+                <DepartureCard trip={trip} batch={batch} />
               </li>
-            );
-          })}
-        </ul>
+            ))}
+          </ul>
+          <button
+            type="button"
+            aria-label="Previous trips"
+            disabled={slider.start}
+            onClick={() => slide(-1)}
+            className={cn(arrow, "-left-3 xl:-left-6")}
+          >
+            <ChevronLeft className="h-6 w-6" aria-hidden />
+          </button>
+          <button
+            type="button"
+            aria-label="Next trips"
+            disabled={slider.end}
+            onClick={() => slide(1)}
+            className={cn(arrow, "-right-3 xl:-right-6")}
+          >
+            <ChevronRight className="h-6 w-6" aria-hidden />
+          </button>
+        </div>
+
+        {slider.size < 1 ? (
+          <div aria-hidden className="mx-auto h-1.5 w-40 overflow-hidden rounded-full bg-white/15">
+            <div
+              className="h-full rounded-full bg-[#f2b84b] transition-[margin]"
+              style={{ width: `${slider.size * 100}%`, marginLeft: `${slider.offset * 100}%` }}
+            />
+          </div>
+        ) : null}
 
         <p className="mt-6 text-center text-xs text-white/65">
           Our team confirms seats and the final price. Terms apply.
