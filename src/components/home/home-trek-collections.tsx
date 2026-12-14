@@ -274,7 +274,7 @@ function TrekCardSlider({
         </div>
       ) : null}
 
-      <div className="overflow-hidden" ref={emblaRef}>
+      <div className="overflow-hidden pb-7" ref={emblaRef}>
         <div className="flex touch-pan-y">
           {cards.map((trek) => (
             <div key={trek.id} className={cn("min-w-0 shrink-0 grow-0 px-1.5 sm:px-2", slideClass)}>
@@ -285,7 +285,7 @@ function TrekCardSlider({
       </div>
 
       {cards.length > 1 ? (
-        <div className="mt-4 flex items-center justify-center gap-1.5">
+        <div className="flex items-center justify-center gap-1.5">
           {cards.map((trek, index) => (
             <button
               key={trek.id}

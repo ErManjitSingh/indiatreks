@@ -1,6 +1,6 @@
 "use client";
 
-import { CalendarDays, Heart, MapPin, Mountain, Star } from "lucide-react";
+import { Flag, Heart, MapPin, Star } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -15,106 +15,142 @@ interface TrekCardProps {
   trek: FeaturedTrekCard;
 }
 
-const badgeStyles: Record<NonNullable<FeaturedTrekCard["badgeTone"]>, string> = {
-  lime: "bg-[#8BC34A] text-white",
-  orange: "bg-[#F97316] text-white",
-  blue: "bg-[#3B82F6] text-white",
-  sky: "bg-[#1D4ED8] text-white",
-};
+const grades = ["easy", "moderate", "difficult", "challenging"] as const;
 
-function formatReviews(count: number): string {
-  if (count >= 1000) {
-    const k = count / 1000;
-    return `${k % 1 === 0 ? k.toFixed(0) : k.toFixed(1)}K`;
-  }
-  return String(count);
+/** Summit height inside the ridge, in percent: 8,000 ft sits low, 19,000 ft near the top. */
+function summitHeight(feet: number) {
+  const share = Math.min(Math.max((feet - 8000) / 11000, 0), 1);
+  return Math.round(34 + share * 50);
+}
+
+/** A ridge whose tallest peak rises with the trek's real maximum altitude. */
+function Ridge({ altitude }: { altitude: string }) {
+  const feet = Number(altitude.replace(/\D/g, ""));
+  const height = summitHeight(feet);
+  const y = (share: number) => 100 - height * share;
+
+  return (
+    <div className="pointer-events-none absolute inset-x-0 -bottom-px h-24">
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="h-full w-full" aria-hidden>
+        <path
+          fill="#fff"
+          opacity="0.45"
+          d={`M0 100V70L18 ${y(0.7)}L32 78L52 ${y(0.6)}L60 70L84 ${y(0.78)}L100 68V100Z`}
+        />
+        <path
+          fill="#fff"
+          d={`M0 100V88L13 76L22 84L40 ${y(0.56)}L48 ${y(0.47)}L66 ${y(1)}L75 ${y(0.62)}L81 ${y(0.68)}L100 82V100Z`}
+        />
+      </svg>
+      {/* Seals the hairline some screens leave between the ridge and the card body */}
+      <span aria-hidden className="absolute inset-x-0 bottom-0 h-0.5 bg-white" />
+      {feet ? (
+        <p
+          className="absolute left-[66%] flex -translate-x-[7px] items-end gap-1"
+          style={{ bottom: `${height - 2}%` }}
+        >
+          <Flag className="h-4 w-4 fill-[#f2b84b] text-[#f2b84b] drop-shadow" aria-hidden />
+          <span className="mb-1 rounded-md bg-[#0f2244] px-1.5 py-0.5 text-[11px] font-bold whitespace-nowrap text-white shadow">
+            <span className="sr-only">Highest point </span>
+            {altitude}
+          </span>
+        </p>
+      ) : null}
+    </div>
+  );
 }
 
 export function TrekCard({ trek }: TrekCardProps) {
   const hydrated = useHasHydrated();
   const { toggle, has } = useWishlistStore();
   const saved = hydrated && has(trek.id);
+  const grade = grades.indexOf(trek.difficulty) + 1;
 
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-2xl bg-white shadow-[0_10px_30px_rgba(15,23,42,0.07)] ring-1 ring-black/[0.04] transition duration-300 hover:-translate-y-1 hover:shadow-[0_16px_36px_rgba(15,23,42,0.1)]">
-      <div className="relative aspect-[4/3] overflow-hidden">
-            <Link href={`/treks/${trek.slug}`} className="absolute inset-0 z-[1]">
-              <Image
-                src={trek.image}
-                alt={trek.name}
-                fill
-                sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 25vw"
-                placeholder="blur"
-                blurDataURL={trek.blurDataURL ?? BLUR_DATA_URL}
-                quality={75}
-                className="object-cover transition duration-500 group-hover:scale-[1.04]"
-              />
-            </Link>
-
+    <article className="group relative flex h-full flex-col overflow-hidden rounded-[1.5rem] border border-[#dde6f0] bg-white shadow-[0_16px_30px_-18px_rgba(15,34,68,0.45)]">
+      <div className="relative aspect-[5/4] overflow-hidden bg-[#dde6f0]">
+        <Image
+          src={trek.image}
+          alt={trek.name}
+          fill
+          sizes="(max-width: 640px) 85vw, (max-width: 1280px) 50vw, 25vw"
+          placeholder="blur"
+          blurDataURL={trek.blurDataURL ?? BLUR_DATA_URL}
+          quality={75}
+          className="object-cover transition duration-700 ease-out group-hover:scale-105 motion-reduce:transition-none"
+        />
+        <Ridge altitude={trek.altitude} />
         {trek.badge ? (
-          <span
-            className={cn(
-              "absolute top-3 left-3 z-[2] rounded-md px-2 py-1 text-[10px] font-extrabold tracking-[0.04em] uppercase shadow-sm",
-              badgeStyles[trek.badgeTone ?? "lime"],
-            )}
-          >
-            {trek.badge}
+          <span className="absolute top-3 left-3 rounded-full bg-[#a81e2b] px-3 py-1 text-xs font-bold text-white shadow-md">
+            {trek.badge.charAt(0) + trek.badge.slice(1).toLowerCase()}
           </span>
         ) : null}
-
-        <button
-          type="button"
-          aria-label={saved ? `Remove ${trek.name} from wishlist` : `Save ${trek.name} to wishlist`}
-          aria-pressed={saved}
-          className={cn(
-            "absolute top-3 right-3 z-[2] inline-flex h-8 w-8 items-center justify-center rounded-full bg-white text-foreground shadow-md transition hover:scale-105",
-            saved && "text-red-500",
-          )}
-          onClick={() => toggle(trek.id)}
-        >
-          <Heart className={cn("h-3.5 w-3.5", saved && "fill-current")} />
-        </button>
       </div>
 
-      <div className="flex flex-1 flex-col gap-2 p-3.5 sm:p-4">
-        <Link href={`/treks/${trek.slug}`} className="flex min-h-0 flex-1 flex-col gap-2">
-          <div className="flex items-start justify-between gap-2">
-            <h3 className="min-w-0 font-heading text-[15px] font-bold leading-snug tracking-tight text-[#14201a] transition group-hover:text-primary sm:text-[16px]">
-              {trek.name}
-            </h3>
-            <p className="inline-flex shrink-0 items-center gap-1 pt-0.5 text-[11px] font-semibold text-[#5b6570]">
-              <Star className="h-3 w-3 fill-[#F5B301] text-[#F5B301]" aria-hidden />
-              {trek.rating.toFixed(1)}
-              <span className="font-medium text-[#8a939c]">
-                ({formatReviews(trek.reviewCount)})
-              </span>
-            </p>
-          </div>
+      <button
+        type="button"
+        aria-label={saved ? `Remove ${trek.name} from wishlist` : `Save ${trek.name} to wishlist`}
+        aria-pressed={saved}
+        className={cn(
+          "absolute top-3 right-3 z-[2] inline-flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#0f2244] shadow-md transition hover:scale-105",
+          saved && "text-red-500",
+        )}
+        onClick={() => toggle(trek.id)}
+      >
+        <Heart className={cn("h-4 w-4", saved && "fill-current")} />
+      </button>
 
-          <p className="inline-flex items-center gap-1 text-[12px] text-[#6b7668]">
-            <MapPin className="h-3 w-3 text-[#388030]" aria-hidden />
-            {trek.location}
+      <div className="flex flex-1 flex-col px-4 pt-2 pb-4">
+        <h3 className="font-heading text-[17px] leading-snug font-extrabold tracking-tight text-[#0f2244]">
+          {/* The stretched link makes the whole card open the trek */}
+          <Link href={`/treks/${trek.slug}`} className="after:absolute after:inset-0 after:z-[1]">
+            {trek.name}
+          </Link>
+        </h3>
+        <div className="mt-1.5 flex items-center justify-between gap-2 text-xs text-[#5b6b82]">
+          <p className="flex min-w-0 items-center gap-1">
+            <MapPin className="h-3.5 w-3.5 shrink-0 text-[#14452f]" aria-hidden />
+            <span className="truncate">{trek.location}</span>
           </p>
-
-          <div className="mt-auto flex items-end justify-between gap-2 border-t border-[#eef1ec] pt-2.5">
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-medium text-[#6b7668]">
-              <span className="inline-flex items-center gap-1">
-                <CalendarDays className="h-3 w-3 text-[#388030]" aria-hidden />
-                {trek.duration}
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <Mountain className="h-3 w-3 text-[#388030]" aria-hidden />
-                {trek.altitude}
-              </span>
-            </div>
-            <p className="shrink-0 text-right font-heading text-[15px] font-extrabold tracking-tight text-[#14201a]">
-              {formatCurrency(trek.priceInr)}
-              <span className="mt-0.5 block text-[10px] font-medium text-[#8a939c]">
-                / person
-              </span>
+          {trek.reviewCount > 0 ? (
+            <p className="flex shrink-0 items-center gap-1 font-semibold text-[#0f2244]">
+              <Star className="h-3.5 w-3.5 fill-[#f2b84b] text-[#f2b84b]" aria-hidden />
+              {trek.rating.toFixed(1)}
+              <span className="font-normal text-[#5b6b82]">({trek.reviewCount})</span>
             </p>
-          </div>
-        </Link>
+          ) : null}
+        </div>
+
+        <div className="mt-3 flex items-center justify-between gap-2 rounded-xl bg-[#f1f6fb] px-3 py-2.5 text-xs font-semibold text-[#0f2244]">
+          <p className="flex items-end gap-2">
+            <span aria-hidden className="flex items-end gap-0.5">
+              {grades.map((name, index) => (
+                <span
+                  key={name}
+                  className={cn("w-1.5 rounded-[1px]", index < grade ? "bg-[#14452f]" : "bg-[#cbd8e6]")}
+                  style={{ height: 8 + index * 3 }}
+                />
+              ))}
+            </span>
+            <span className="capitalize">{trek.difficulty}</span>
+          </p>
+          <p>{trek.duration}</p>
+        </div>
+
+        <div className="mt-auto flex items-end justify-between gap-2 pt-3.5">
+          <p>
+            <span className="font-heading block text-xl leading-none font-extrabold text-[#a81e2b]">
+              {formatCurrency(trek.priceInr)}
+            </span>
+            <span className="mt-1 block text-[11px] text-[#5b6b82]">per person</span>
+          </p>
+          <span
+            aria-hidden
+            className="rounded-xl bg-[#a81e2b] px-4 py-2.5 text-[13px] font-bold text-white transition group-hover:bg-[#86141f]"
+          >
+            View trek
+          </span>
+        </div>
       </div>
     </article>
   );
