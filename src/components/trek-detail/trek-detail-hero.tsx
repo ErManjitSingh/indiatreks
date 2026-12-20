@@ -42,11 +42,16 @@ export function TrekDetailHero({ trek }: { trek: TrekDetail }) {
   )}`;
 
   const floatingStats = [
-    {
-      id: "rating",
-      title: trek.rating.toFixed(1),
-      subtitle: `${trek.reviewCount.toLocaleString("en-IN")} reviews`,
-    },
+    // No rating tile until a real review exists
+    ...(trek.reviewCount > 0
+      ? [
+        {
+          id: "rating",
+          title: trek.rating.toFixed(1),
+          subtitle: `${trek.reviewCount.toLocaleString("en-IN")} reviews`,
+        },
+        ]
+      : []),
     {
       id: "altitude",
       title: trek.maxAltitude ? `${Math.round(trek.maxAltitude / 1000)}k ft` : "—",

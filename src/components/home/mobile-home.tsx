@@ -137,6 +137,9 @@ function MobileHero() {
         {isFestive ? (
           <>
             <h1 className="font-heading text-[2.35rem] leading-[1.05] font-extrabold tracking-tight text-white">
+              <span className="mb-2 block font-body text-[13px] leading-snug font-semibold tracking-normal text-[#f7d38a]">
+                Winter treks and holiday trips in the Himalayas
+              </span>
               Merry Christmas
               <span className="mt-1 block font-brush text-[2.5rem] leading-[1.05] font-bold text-[#F2B84B]">
                 &amp; Happy New Year {festiveYear}

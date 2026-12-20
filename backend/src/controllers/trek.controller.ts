@@ -2,6 +2,7 @@ import type { Request, Response } from "express";
 import { asyncHandler } from "../utils/asyncHandler";
 import { sendSuccess, sendPaginated } from "../utils/response";
 import { trekService } from "../services/trek.service";
+import { withVerifiedRatings } from "../utils/verifiedRatings";
 import { logAudit } from "../middlewares/audit";
 import { isStaffReader } from "../middlewares/auth";
 import { invalidateBootstrapCache } from "./content.controller";
@@ -11,7 +12,8 @@ export const listTreks = asyncHandler(async (req: Request, res: Response) => {
   const query = { ...req.query } as Record<string, unknown>;
   if (!isAdmin) query.status = "published";
   const { items, meta } = await trekService.list(query as never);
-  return sendPaginated(res, items, meta);
+  // Staff see the stored values they are editing; visitors see review-backed ones.
+  return sendPaginated(res, isAdmin ? items : await withVerifiedRatings(items), meta);
 });
 
 export const getTrekStats = asyncHandler(async (_req: Request, res: Response) => {
@@ -22,13 +24,13 @@ export const getTrekStats = asyncHandler(async (_req: Request, res: Response) =>
 export const getTrekBySlug = asyncHandler(async (req: Request, res: Response) => {
   const includeUnpublished = isStaffReader(req, "treks.read");
   const trek = await trekService.getBySlug((req.params.slug as string), includeUnpublished);
-  return sendSuccess(res, trek);
+  return sendSuccess(res, includeUnpublished ? trek : (await withVerifiedRatings([trek]))[0]);
 });
 
 
 export const getRelatedTreks = asyncHandler(async (req: Request, res: Response) => {
   const treks = await trekService.getRelated((req.params.slug as string), Number(req.query.limit) || 4);
-  return sendSuccess(res, treks);
+  return sendSuccess(res, await withVerifiedRatings(treks));
 });
 
 export const createTrek = asyncHandler(async (req: Request, res: Response) => {

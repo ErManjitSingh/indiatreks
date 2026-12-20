@@ -259,15 +259,17 @@ export function MobileTrekDetail({ trek }: { trek: TrekDetail }) {
           </span>
         </div>
 
-        <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
-          <span className="inline-flex items-center gap-1 font-semibold text-[#1A1A1A]">
-            <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" aria-hidden />
-            {trek.rating.toFixed(1)}{" "}
-            <span className="font-medium text-muted-foreground">
-              ({trek.reviewCount.toLocaleString("en-IN")} reviews)
+        {trek.reviewCount > 0 ? (
+          <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
+            <span className="inline-flex items-center gap-1 font-semibold text-[#1A1A1A]">
+              <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" aria-hidden />
+              {trek.rating.toFixed(1)}{" "}
+              <span className="font-medium text-muted-foreground">
+                ({trek.reviewCount.toLocaleString("en-IN")} reviews)
+              </span>
             </span>
-          </span>
-        </div>
+          </div>
+        ) : null}
 
         <p className="mt-3 text-sm leading-relaxed text-[#555]">{trek.summary}</p>
 

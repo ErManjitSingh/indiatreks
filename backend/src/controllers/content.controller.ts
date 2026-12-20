@@ -6,6 +6,7 @@ import { FaqModel } from "../models/Faq.model";
 import { TestimonialModel } from "../models/Testimonial.model";
 import { BlogModel } from "../models/Blog.model";
 import { asyncHandler } from "../utils/asyncHandler";
+import { withVerifiedRatings } from "../utils/verifiedRatings";
 import { sendSuccess } from "../utils/response";
 
 function settingsToObject(rows: Array<{ key: string; value: unknown }>) {
@@ -73,7 +74,7 @@ async function buildBootstrap(): Promise<BootstrapPayload> {
     faqs,
     testimonials,
     blogs,
-    treks,
+    treks: await withVerifiedRatings(treks),
     media: [],
     meta: { trekCount },
   };

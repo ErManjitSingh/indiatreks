@@ -102,7 +102,7 @@ export function listingToFeaturedCard(item: TrekListingItem): FeaturedTrekCard {
     bestSeason: item.bestSeasons?.length
       ? item.bestSeasons.map((s) => s.slice(0, 1).toUpperCase() + s.slice(1)).join(", ")
       : "Year round",
-    rating: item.rating || 4.5,
+    rating: item.rating,
     reviewCount: item.reviewCount || 0,
     priceInr: item.basePriceInr,
     seatsLeft: item.seatsLeft,

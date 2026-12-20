@@ -55,6 +55,10 @@ export function HeroSection() {
           <div className="max-w-2xl">
             {isFestive ? (
               <>
+                {/* The page H1 is in the mobile hero; both layouts are in the HTML */}
+                <p className="mb-3 text-sm font-semibold text-[#f7d38a] lg:text-base">
+                  Winter treks and holiday trips in the Himalayas
+                </p>
                 <p className="font-heading text-[clamp(2rem,5.2vw,4.5rem)] leading-[1.05] font-extrabold tracking-[-0.03em] text-white">
                   Merry Christmas
                   <span className="mt-1 block font-brush text-[clamp(2.4rem,5.6vw,5rem)] leading-[1.05] font-bold tracking-normal text-[#F2B84B]">

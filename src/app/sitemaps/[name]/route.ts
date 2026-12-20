@@ -1,6 +1,16 @@
 import { NextResponse } from "next/server";
 
+import { holidayTrips } from "@/config/holiday-departures";
+import { siteConfig } from "@/config/site";
 import { fetchSitemapXml } from "@/lib/api/seo";
+
+function departuresSitemap() {
+  const base = siteConfig.url.replace(/\/$/, "");
+  const urls = holidayTrips
+    .map((trip) => `<url><loc>${base}/departures/${trip.slug}</loc></url>`)
+    .join("");
+  return `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls}</urlset>`;
+}
 
 export const revalidate = 3600;
 
@@ -10,7 +20,8 @@ export async function GET(
 ) {
   const { name } = await context.params;
   const clean = name.replace(/\.xml$/i, "");
-  const xml = await fetchSitemapXml(clean);
+  // Departure pages live in the frontend config, so their sitemap is built here
+  const xml = clean === "departures" ? departuresSitemap() : await fetchSitemapXml(clean);
 
   if (!xml) {
     return new NextResponse(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"></urlset>`, {

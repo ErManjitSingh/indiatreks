@@ -198,13 +198,15 @@ function TrekListingCardComponent({ trek, view = "grid" }: TrekListingCardProps)
             {placeLabel}
             {trek.state ? `, ${trek.state}` : ""}
           </p>
-          <p className="mt-1 inline-flex items-center gap-1 text-[12px] font-semibold">
-            <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" aria-hidden />
-            <span className="text-[#122016]">{trek.rating.toFixed(1)}</span>
-            <span className="font-medium text-[#9AA39A]">
-              ({formatReviewCount(trek.reviewCount)})
-            </span>
-          </p>
+          {trek.reviewCount > 0 ? (
+            <p className="mt-1 inline-flex items-center gap-1 text-[12px] font-semibold">
+              <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" aria-hidden />
+              <span className="text-[#122016]">{trek.rating.toFixed(1)}</span>
+              <span className="font-medium text-[#9AA39A]">
+                ({formatReviewCount(trek.reviewCount)})
+              </span>
+            </p>
+          ) : null}
         </div>
 
         <p className="line-clamp-2 text-[12px] leading-relaxed text-[#6B7668]">{trek.summary}</p>
@@ -305,13 +307,15 @@ function TrekListingCardComponent({ trek, view = "grid" }: TrekListingCardProps)
                 <p className="mt-1 text-sm text-muted-foreground">
                   {trek.state} • {placeLabel}
                 </p>
-                <p className="mt-1.5 inline-flex items-center gap-1 text-sm font-semibold text-foreground">
-                  <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" aria-hidden />
-                  {trek.rating.toFixed(1)}
-                  <span className="font-medium text-muted-foreground">
-                    ({formatReviewCount(trek.reviewCount)})
-                  </span>
-                </p>
+                {trek.reviewCount > 0 ? (
+                  <p className="mt-1.5 inline-flex items-center gap-1 text-sm font-semibold text-foreground">
+                    <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" aria-hidden />
+                    {trek.rating.toFixed(1)}
+                    <span className="font-medium text-muted-foreground">
+                      ({formatReviewCount(trek.reviewCount)})
+                    </span>
+                  </p>
+                ) : null}
               </div>
 
               <div className="flex flex-wrap gap-x-4 gap-y-1.5 text-sm text-[#333]">
@@ -443,13 +447,15 @@ function TrekListingCardComponent({ trek, view = "grid" }: TrekListingCardProps)
               <MapPin className="h-3.5 w-3.5" aria-hidden />
               {placeLabel}, {trek.state}
             </p>
-            <p className="mt-1.5 inline-flex items-center gap-1 text-sm font-semibold">
-              <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" aria-hidden />
-              <span className="text-[#111827]">{trek.rating.toFixed(1)}</span>
-              <span className="font-medium text-[#6B7280]">
-                ({formatReviewCount(trek.reviewCount)} reviews)
-              </span>
-            </p>
+            {trek.reviewCount > 0 ? (
+              <p className="mt-1.5 inline-flex items-center gap-1 text-sm font-semibold">
+                <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" aria-hidden />
+                <span className="text-[#111827]">{trek.rating.toFixed(1)}</span>
+                <span className="font-medium text-[#6B7280]">
+                  ({formatReviewCount(trek.reviewCount)} reviews)
+                </span>
+              </p>
+            ) : null}
           </div>
 
           <p className="line-clamp-2 text-sm leading-relaxed text-[#6B7280]">{trek.summary}</p>

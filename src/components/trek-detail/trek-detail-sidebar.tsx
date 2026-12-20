@@ -86,16 +86,18 @@ export function TrekDetailSidebar({ trek }: { trek: TrekDetail }) {
             </li>
           </ul>
 
-          <div className="flex items-center justify-between rounded-xl bg-[#F7F8F6] px-3 py-2.5">
-            <p className="inline-flex items-center gap-1.5 text-sm font-bold text-[#1A1A1A]">
-              <Star className="h-4 w-4 fill-amber-400 text-amber-400" aria-hidden />
-              {trek.rating.toFixed(1)}/5
-            </p>
-            <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted-foreground">
-              <Users className="h-3.5 w-3.5" aria-hidden />
-              {Math.max(trek.reviewCount, 500).toLocaleString("en-IN")}+ Happy Trekkers
-            </p>
-          </div>
+          {trek.reviewCount > 0 ? (
+            <div className="flex items-center justify-between rounded-xl bg-[#F7F8F6] px-3 py-2.5">
+              <p className="inline-flex items-center gap-1.5 text-sm font-bold text-[#1A1A1A]">
+                <Star className="h-4 w-4 fill-amber-400 text-amber-400" aria-hidden />
+                {trek.rating.toFixed(1)}/5
+              </p>
+              <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted-foreground">
+                <Users className="h-3.5 w-3.5" aria-hidden />
+                {trek.reviewCount.toLocaleString("en-IN")} reviews
+              </p>
+            </div>
+          ) : null}
         </div>
 
         <div className="border-t border-[#e8ece6] px-5 py-4">

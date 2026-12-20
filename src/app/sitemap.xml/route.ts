@@ -20,6 +20,7 @@ export async function GET() {
   <sitemap><loc>${base}/sitemaps/videos.xml</loc></sitemap>
   <sitemap><loc>${base}/sitemaps/categories.xml</loc></sitemap>
   <sitemap><loc>${base}/sitemaps/programmatic.xml</loc></sitemap>
+  <sitemap><loc>${base}/sitemaps/departures.xml</loc></sitemap>
 </sitemapindex>`;
     return new NextResponse(fallback, {
       status: 200,
@@ -30,7 +31,9 @@ export async function GET() {
     });
   }
 
-  return new NextResponse(xml, {
+  const departures = `  <sitemap><loc>${base}/sitemaps/departures.xml</loc></sitemap>\n</sitemapindex>`;
+
+  return new NextResponse(xml.replace("</sitemapindex>", departures), {
     status: 200,
     headers: {
       "Content-Type": "application/xml; charset=utf-8",

@@ -166,7 +166,7 @@ export function TrekDetailTabs({
               >
                 <Icon className="h-3.5 w-3.5" aria-hidden />
                 {tab.label}
-                {tab.countKey ? (
+                {tab.countKey && reviewCount > 0 ? (
                   <span
                     className={cn(
                       "text-xs font-medium",

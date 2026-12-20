@@ -152,7 +152,7 @@ function mapBootstrapTreks(treks: SiteBootstrap["treks"] | undefined): FeaturedT
         bestSeason: seasons.length
           ? seasons.map((s) => s.slice(0, 1).toUpperCase() + s.slice(1)).join(", ")
           : "Year round",
-        rating: Number(t.rating ?? 0) || 4.5,
+        rating: Number(t.rating ?? 0),
         reviewCount: Number(t.reviewCount ?? 0),
         priceInr: Number(t.basePriceInr ?? 0),
         seatsLeft: Number(t.seatsLeft ?? 0),

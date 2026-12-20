@@ -393,13 +393,16 @@ export function reviewAggregateJsonLd(input: {
       "@type": "Organization",
       name: siteConfig.name,
     },
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: input.rating,
-      reviewCount: input.reviewCount,
-      bestRating: 5,
-      worstRating: 1,
-    },
+    // Google allows a rating only when real reviews stand behind it
+    ...(input.reviewCount > 0 && {
+      aggregateRating: {
+        "@type": "AggregateRating",
+        ratingValue: input.rating,
+        reviewCount: input.reviewCount,
+        bestRating: 5,
+        worstRating: 1,
+      },
+    }),
     review: input.reviews.map((review) => ({
       "@type": "Review",
       author: { "@type": "Person", name: review.author },
