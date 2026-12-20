@@ -24,9 +24,11 @@ export function createMetadata({
   modifiedTime,
   alternatesLanguages,
 }: SeoMeta): Metadata {
-  const fullTitle = title.includes(siteConfig.name)
-    ? title
-    : `${title} | ${siteConfig.name}`;
+  // Google cuts titles at about 65 characters, so the brand goes only where it fits
+  const suffix = ` | ${siteConfig.name}`;
+  const bare = title.endsWith(suffix) ? title.slice(0, -suffix.length) : title;
+  const fullTitle =
+    bare.includes(siteConfig.name) || (bare + suffix).length > 65 ? bare : bare + suffix;
   const url = absoluteUrl(canonical ?? "");
   const image = absoluteUrl(ogImage ?? siteConfig.ogImage);
   const resolvedOgTitle = ogTitle ?? fullTitle;

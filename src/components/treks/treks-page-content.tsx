@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Suspense } from "react";
 
 import { TreksExplorer } from "@/components/treks/treks-explorer";
@@ -51,15 +52,27 @@ export function TreksPageContent({ treks }: TreksPageContentProps) {
 
       <Suspense
         fallback={
+          // This is what the server sends, so it carries the heading and a link to every trek
           <div className="bg-[#F7F8F6]">
             <Container className="py-10">
-              <div className="mb-8 h-16 max-w-xl animate-pulse rounded-lg bg-muted" />
+              <h1 className="mb-8 font-heading text-3xl font-extrabold text-[#122016]">
+                Himalayan Treks and Trekking Packages
+              </h1>
               <div className="grid gap-5 sm:grid-cols-2">
                 <TrekCardSkeleton />
                 <TrekCardSkeleton />
                 <TrekCardSkeleton />
                 <TrekCardSkeleton />
               </div>
+              <ul className="mt-10 grid gap-2 text-sm sm:grid-cols-3">
+                {treks.map((trek) => (
+                  <li key={trek.slug}>
+                    <Link href={`/treks/${trek.slug}`} className="text-[#084028] hover:underline">
+                      {trek.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             </Container>
           </div>
         }

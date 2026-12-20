@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { BlogArticleShell } from "@/components/blog/blog-article-shell";
 import { JsonLd } from "@/components/seo";
 import { blogJsonLd, breadcrumbJsonLd, createMetadata, faqJsonLd } from "@/lib/seo";
+import { getDeadLinkChecker, pruneMarkdownLinks } from "@/lib/seo/prune-dead-links";
 import { fetchBlog, fetchBlogHub, fetchBlogRelated, fetchBlogs } from "@/lib/api/blogs";
 
 /** ISR — public blog HTML cached for 10 minutes. */
@@ -60,7 +61,8 @@ export default async function BlogDetailPage({ params }: BlogPageProps) {
   const blog = await fetchBlog(slug).catch(() => null);
   if (!blog) notFound();
 
-  const [relatedBundle, list, hub] = await Promise.all([
+  const [isDead, relatedBundle, list, hub] = await Promise.all([
+    getDeadLinkChecker(),
     fetchBlogRelated(slug).catch(() => null),
     fetchBlogs({ status: "published", limit: 50, sort: "latest" }).catch(() => ({
       items: [] as Awaited<ReturnType<typeof fetchBlogs>>["items"],
@@ -99,7 +101,11 @@ export default async function BlogDetailPage({ params }: BlogPageProps) {
       {faqs.length ? <JsonLd data={faqJsonLd(faqs)} /> : null}
 
       <BlogArticleShell
-        blog={blog}
+        blog={{
+          ...blog,
+          content: blog.content && pruneMarkdownLinks(blog.content, isDead),
+          internalLinks: blog.internalLinks?.filter((link) => !isDead(link.url)),
+        }}
         previous={previous}
         next={next}
         related={relatedBundle || undefined}
