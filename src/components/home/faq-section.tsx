@@ -9,7 +9,6 @@ import {
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
 import { SectionHeader } from "@/components/ui/section-header";
-import { CtaButton } from "@/components/ui/cta-button";
 import { useSiteContent } from "@/providers/site-content-provider";
 
 export function FaqSection() {
@@ -36,12 +35,6 @@ export function FaqSection() {
             </AccordionItem>
           ))}
         </Accordion>
-
-        <div className="mt-8 flex justify-center">
-          <CtaButton href="/faq" variant="outline">
-            View all FAQs
-          </CtaButton>
-        </div>
       </Container>
     </Section>
   );

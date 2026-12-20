@@ -124,16 +124,9 @@ export const footerLinks = {
     { title: "Hampta Pass", href: "/treks?q=Hampta" },
   ],
   useful: [
-    { title: "Gallery", href: "/gallery" },
     { title: "Blog", href: "/blogs" },
-    { title: "FAQ", href: "/faq" },
     { title: "Booking", href: "/booking" },
     { title: "Contact", href: "/contact" },
-  ],
-  policies: [
-    { title: "Privacy Policy", href: "/privacy-policy" },
-    { title: "Terms of Service", href: "/terms" },
-    { title: "Cancellation Policy", href: "/cancellation" },
   ],
 } as const;
 

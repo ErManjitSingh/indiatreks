@@ -7,7 +7,7 @@ import { createMetadata } from "@/lib/seo";
 export const revalidate = 3600;
 
 export const metadata: Metadata = createMetadata({
-  title: `${siteConfig.name} | ${siteConfig.tagline}`,
+  title: "Himalayan Treks & Holiday Trips",
   description: siteConfig.description,
   canonical: "/",
   keywords: [

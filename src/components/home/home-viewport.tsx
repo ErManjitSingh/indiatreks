@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 const MobileHome = dynamic(
   () => import("@/components/home/mobile-home").then((m) => m.MobileHome),
   {
-    loading: () => <div className="min-h-[70vh] animate-pulse bg-[#f5f6f4] md:hidden" />,
+    loading: () => <div className="min-h-screen animate-pulse bg-[#f5f6f4] md:hidden" />,
   },
 );
 
@@ -14,7 +14,7 @@ const DesktopHome = dynamic(
   () => import("@/components/home/desktop-home").then((m) => m.DesktopHome),
   {
     loading: () => (
-      <div className="hidden min-h-[70vh] animate-pulse bg-[#0b1220] md:block" />
+      <div className="hidden min-h-screen animate-pulse bg-[#0b1220] md:block" />
     ),
   },
 );
@@ -34,18 +34,12 @@ export function HomeViewport() {
     return () => mq.removeEventListener("change", sync);
   }, []);
 
-  // First paint / SSR: both trees (CSS hides one). After mount: keep matching only.
-  if (isDesktop === true) return <DesktopHome />;
-  if (isDesktop === false) return <MobileHome />;
-
+  // The wrappers never change, so hydration does not remount the visible layout
+  // (a remount shows the loading block for a moment and the page jumps).
   return (
     <>
-      <div className="md:hidden">
-        <MobileHome />
-      </div>
-      <div className="hidden md:block">
-        <DesktopHome />
-      </div>
+      <div className="md:hidden">{isDesktop === true ? null : <MobileHome />}</div>
+      <div className="hidden md:block">{isDesktop === false ? null : <DesktopHome />}</div>
     </>
   );
 }

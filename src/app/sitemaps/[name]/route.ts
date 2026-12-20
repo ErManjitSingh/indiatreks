@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 
 import { holidayTrips } from "@/config/holiday-departures";
 import { siteConfig } from "@/config/site";
+import { thinBlogPosts } from "@/config/thin-blog-posts";
 import { fetchSitemapXml } from "@/lib/api/seo";
 
 function departuresSitemap() {
@@ -21,7 +22,14 @@ export async function GET(
   const { name } = await context.params;
   const clean = name.replace(/\.xml$/i, "");
   // Departure pages live in the frontend config, so their sitemap is built here
-  const xml = clean === "departures" ? departuresSitemap() : await fetchSitemapXml(clean);
+  let xml = clean === "departures" ? departuresSitemap() : await fetchSitemapXml(clean);
+  // A sitemap should not list pages that ask not to be indexed
+  if (xml && clean === "blogs") {
+    xml = xml.replace(/<url>[\s\S]*?<\/url>/g, (entry) => {
+      const slug = entry.match(/\/blogs\/([^<?#/]+)<\/loc>/)?.[1];
+      return slug && thinBlogPosts.has(slug) ? "" : entry;
+    });
+  }
 
   if (!xml) {
     return new NextResponse(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"></urlset>`, {

@@ -10,6 +10,9 @@ type Props = {
   searchParams: Promise<{ batch?: string }>;
 };
 
+// Only the listed trips exist; any other address is a real 404
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return holidayTrips.map((trip) => ({ slug: trip.slug }));
 }

@@ -110,7 +110,6 @@ export function Footer() {
 
           <div className="space-y-8 lg:col-span-2">
             <FooterColumn title="Useful Links" links={footerLinks.useful} />
-            <FooterColumn title="Policies" links={footerLinks.policies} />
           </div>
         </div>
 

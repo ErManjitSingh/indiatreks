@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 
 import { BlogArticleShell } from "@/components/blog/blog-article-shell";
 import { JsonLd } from "@/components/seo";
+import { thinBlogPosts } from "@/config/thin-blog-posts";
 import { blogJsonLd, breadcrumbJsonLd, createMetadata, faqJsonLd } from "@/lib/seo";
 import { getDeadLinkChecker, pruneMarkdownLinks } from "@/lib/seo/prune-dead-links";
 import { fetchBlog, fetchBlogHub, fetchBlogRelated, fetchBlogs } from "@/lib/api/blogs";
@@ -44,7 +45,7 @@ export async function generateMetadata({ params }: BlogPageProps): Promise<Metad
       authors: blog.author?.name ? [blog.author.name] : undefined,
       publishedTime: blog.publishedAt,
       modifiedTime: blog.modifiedAt || blog.updatedAt,
-      noIndex: seo.index === false,
+      noIndex: seo.index === false || thinBlogPosts.has(blog.slug),
     });
   } catch {
     return createMetadata({
